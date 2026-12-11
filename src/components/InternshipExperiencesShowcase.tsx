@@ -21,12 +21,12 @@ export function InternshipExperiencesShowcase({
           ? 'Internship Experience Cards'
           : 'Pengalaman Magang'
       }
-      className="flex w-full flex-wrap items-stretch justify-center gap-6 px-3 py-4 md:px-8"
+      className="flex w-full flex-wrap items-start justify-center gap-[10pt] px-3 py-3 md:px-6"
     >
-      <div className="w-full max-w-[550px]">
+      <div className="w-[138vw] md:w-[550px] experience-scale-mobile shrink-0">
         <PosIndoExperience {...posIndoData} lang={lang} />
       </div>
-      <div className="w-full max-w-[550px]">
+      <div className="w-[138vw] md:w-[550px] experience-scale-mobile shrink-0">
         <ExperienceCard {...toyotaAuto2000Data} lang={lang} />
       </div>
     </section>

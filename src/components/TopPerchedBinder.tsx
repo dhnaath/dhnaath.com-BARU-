@@ -149,6 +149,7 @@ export interface FlightState {
   tabSize: number;
   slideTo?: FlightRect;
   slideStartFraction?: number;
+  dockFlipFraction?: number;
 }
 
 /* Bottom concave corners (exact 16px quarter-circle cubic Bezier curves) */
@@ -347,6 +348,7 @@ interface TopPerchedBarProps {
   showPerched: boolean;
   showLevel2Slots?: boolean;
   isLightPage: boolean;
+  isPhotoBackdrop?: boolean;
   language?: AppLanguage;
   topSlotRefs: React.MutableRefObject<Array<HTMLElement | null>>;
   mobileRightSlotRefs: React.MutableRefObject<Array<HTMLElement | null>>;
@@ -362,6 +364,7 @@ export function TopPerchedBar({
   showPerched,
   showLevel2Slots,
   isLightPage,
+  isPhotoBackdrop = false,
   language = 'en',
   topSlotRefs,
   mobileRightSlotRefs,
@@ -1083,15 +1086,19 @@ export function TopPerchedBar({
                                   ? 'transform'
                                   : undefined,
                             }}
-                            className={`relative inline-flex items-center justify-center transition-[color,opacity] duration-200 ${
+                            className={`relative inline-flex items-center justify-center ${
                               isSelectedSlot
                                 ? `font-semibold text-zinc-950 dark:text-white ${
-                                    showPerched ? 'opacity-100' : 'opacity-0'
+                                    showPerched
+                                      ? 'opacity-100 transition-[color,opacity] duration-200'
+                                      : 'opacity-0 transition-none'
                                   }`
-                                : `font-normal ${
-                                    isLightPage
-                                      ? 'text-zinc-950 opacity-50 group-hover:opacity-100'
-                                      : 'text-white opacity-50 group-hover:opacity-100'
+                                : `font-normal transition-[color,opacity] duration-200 ${
+                                    isPhotoBackdrop
+                                      ? 'text-zinc-950/75 [text-shadow:0_1px_2px_rgba(255,255,255,0.65)] group-hover:text-zinc-950'
+                                      : isLightPage
+                                        ? 'text-zinc-950 opacity-50 group-hover:opacity-100'
+                                        : 'text-white opacity-50 group-hover:opacity-100'
                                   }`
                             }`}
                           >
@@ -1291,21 +1298,29 @@ export function TopPerchedBar({
                         }`}
                       >
                         <span
-                          className={`relative inline-flex items-center justify-center -rotate-90 text-[14px] leading-none tracking-[-0.01em] whitespace-nowrap transition-[color,opacity,transform] duration-200 ${
+                          className={`relative inline-flex items-center justify-center -rotate-90 text-[14px] leading-none tracking-[-0.01em] whitespace-nowrap ${
                             isSelectedSlot
                               ? `font-semibold text-zinc-950 dark:text-white ${
                                   item.isLevel1Parent
                                     ? 'translate-y-[10px] after:absolute after:-inset-x-3 after:-inset-y-3 after:content-[""]'
                                     : ''
-                                } ${showPerched ? 'opacity-100' : 'opacity-0'}`
-                              : `font-normal ${
+                                } ${
+                                  showPerched
+                                    ? 'opacity-100 transition-[color,opacity,transform] duration-200'
+                                    : 'opacity-0 transition-none'
+                                }`
+                              : `font-normal transition-[color,opacity,transform] duration-200 ${
                                   isOverflowDotsSlot
-                                    ? isLightPage
-                                      ? 'text-zinc-950 opacity-85 group-hover:opacity-100'
-                                      : 'text-white opacity-85 group-hover:opacity-100'
-                                    : isLightPage
-                                      ? 'text-zinc-950 opacity-50 group-hover:opacity-100'
-                                      : 'text-white opacity-50 group-hover:opacity-100'
+                                    ? isPhotoBackdrop
+                                      ? 'text-zinc-950/90 [text-shadow:0_1px_2px_rgba(255,255,255,0.65)] group-hover:text-zinc-950'
+                                      : isLightPage
+                                        ? 'text-zinc-950 opacity-85 group-hover:opacity-100'
+                                        : 'text-white opacity-85 group-hover:opacity-100'
+                                    : isPhotoBackdrop
+                                      ? 'text-zinc-950/75 [text-shadow:0_1px_2px_rgba(255,255,255,0.65)] group-hover:text-zinc-950'
+                                      : isLightPage
+                                        ? 'text-zinc-950 opacity-50 group-hover:opacity-100'
+                                        : 'text-white opacity-50 group-hover:opacity-100'
                                 }`
                           }`}
                         >
@@ -1354,6 +1369,7 @@ interface FlyingBinderTabProps {
 }
 
 const SLIDE_EASE_FN = cubicBezier(0.38, 0.02, 0.2, 1);
+const DOCK_FLIP_EASE_FN = cubicBezier(0, 0, 0.58, 1);
 
 function smoothstep(t: number): number {
   const clamped = Math.max(0, Math.min(1, t));
@@ -1372,6 +1388,7 @@ export function FlyingBinderTab({
     to,
     slideTo,
     slideStartFraction,
+    dockFlipFraction = 0,
     label,
     backLabel,
     color,
@@ -1389,19 +1406,11 @@ export function FlyingBinderTab({
 
   const fromCenterX = from.left + from.width / 2;
   const toCenterX = to.left + to.width / 2;
-  const startX = fromCenterX - to.width / 2;
-  const endX = toCenterX - to.width / 2;
-  const slideEndX = slideTo
-    ? slideTo.left + slideTo.width / 2 - to.width / 2
-    : endX;
+  const slideCenterX = slideTo ? slideTo.left + slideTo.width / 2 : toCenterX;
 
   const fromCenterY = from.top + from.height / 2;
   const toCenterY = to.top + to.height / 2;
-  const startY = fromCenterY - to.height / 2;
-  const endY = toCenterY - to.height / 2;
-  const slideEndY = slideTo
-    ? slideTo.top + slideTo.height / 2 - to.height / 2
-    : endY;
+  const slideCenterY = slideTo ? slideTo.top + slideTo.height / 2 : toCenterY;
 
   const initialScaleX = to.width > 0 ? from.width / to.width : 1;
   const initialInvScaleX = from.width > 0 ? to.width / from.width : 1;
@@ -1421,15 +1430,17 @@ export function FlyingBinderTab({
     return SLIDE_EASE_FN(s);
   });
 
-  // Vertical flight (desktop: bottom -> top, hinged at bottom edge y = sheetTop)
-  const verticalX = useTransform(() => {
-    const p = effectiveVerticalProgress.get();
-    const baseX = startX + (endX - startX) * p;
-    if (slideTo) {
-      return baseX + (slideEndX - endX) * slideFraction.get();
+  // Vertical flight (desktop: bottom <-> top, hinged at bottom edge y = sheetTop)
+  const verticalX = useTransform(
+    [effectiveVerticalProgress, slideFraction],
+    ([p, s]: number[]) => {
+      const baseCenterX = fromCenterX + (toCenterX - fromCenterX) * p;
+      const targetCenterX = slideTo
+        ? baseCenterX + (slideCenterX - toCenterX) * s
+        : baseCenterX;
+      return targetCenterX - to.width / 2;
     }
-    return baseX;
-  });
+  );
   const verticalY = useTransform(effectiveVerticalProgress, (p) => {
     const remaining = computeSheetOffset(p, stageSize, tabSize);
     return to.top + remaining - to.height;
@@ -1451,24 +1462,42 @@ export function FlyingBinderTab({
     return Math.max(0, Math.min(1, s / 0.16));
   });
 
-  // Horizontal flight (mobile: left -> right, hinged at left edge x = sheetRight)
+  // Horizontal flight (mobile: left <-> right, hinged at left edge x = sheetRight)
   const horizontalX = useTransform(effectiveVerticalProgress, (p) => {
     const remaining = computeSheetOffset(p, stageSize, tabSize);
     return to.left + to.width - remaining;
   });
-  const horizontalY = useTransform(() => {
-    const p = effectiveVerticalProgress.get();
-    const baseY = startY + (endY - startY) * p;
-    if (slideTo) {
-      return baseY + (slideEndY - endY) * slideFraction.get();
+  const horizontalY = useTransform(
+    [effectiveVerticalProgress, slideFraction],
+    ([p, s]: number[]) => {
+      const baseCenterY = fromCenterY + (toCenterY - fromCenterY) * p;
+      const targetCenterY = slideTo
+        ? baseCenterY + (slideCenterY - toCenterY) * s
+        : baseCenterY;
+      return targetCenterY - to.height / 2;
     }
-    return baseY;
-  });
+  );
   const horizontalRotateY = useTransform(effectiveVerticalProgress, (p) => {
     const flipFraction = smoothstep(
       (p - FLIP_START_PROGRESS) / (FLIP_END_PROGRESS - FLIP_START_PROGRESS)
     );
     return -flipFraction * 180;
+  });
+
+  const hasDockFlip = isCollapse && dockFlipFraction > 0;
+  const stage1Visibility = useTransform(progress, (t) =>
+    !hasDockFlip || t >= dockFlipFraction ? 'visible' : 'hidden'
+  );
+  const stage2Visibility = useTransform(progress, (t) =>
+    hasDockFlip && t < dockFlipFraction ? 'visible' : 'hidden'
+  );
+  const dockFlipAngle = useTransform(progress, (t) => {
+    if (!hasDockFlip || t >= dockFlipFraction) return 0;
+    const dockU = Math.max(
+      0,
+      Math.min(1, (dockFlipFraction - t) / dockFlipFraction)
+    );
+    return DOCK_FLIP_EASE_FN(dockU) * 90;
   });
 
   const scaleX = useTransform(
@@ -1496,7 +1525,6 @@ export function FlyingBinderTab({
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-40"
-      style={{ perspective: '1200px' }}
     >
       <motion.div
         style={{
@@ -1509,6 +1537,8 @@ export function FlyingBinderTab({
           y: isHorizontal ? horizontalY : verticalY,
           scaleX,
           scaleY,
+          visibility: hasDockFlip ? stage1Visibility : 'visible',
+          transformPerspective: 1000,
           rotateX: isHorizontal ? 0 : verticalRotateX,
           rotateY: isHorizontal ? horizontalRotateY : 0,
           transformStyle: 'preserve-3d',
@@ -1669,6 +1699,90 @@ export function FlyingBinderTab({
           </>
         )}
       </motion.div>
+
+      {hasDockFlip && (
+        <div
+          style={{
+            position: 'fixed',
+            left: from.left,
+            top: from.top,
+            width: from.width,
+            height: from.height,
+            perspective: '1000px',
+          }}
+        >
+          <motion.div
+            style={{
+              visibility: stage2Visibility,
+              rotateX: isHorizontal ? 0 : dockFlipAngle,
+              rotateY: isHorizontal ? dockFlipAngle : 0,
+              transformOrigin: isHorizontal ? '0% 50%' : '50% 100%',
+              backfaceVisibility: 'hidden',
+              backgroundColor: color,
+              willChange: 'transform',
+            }}
+            className={`relative flex h-full w-full items-center justify-center ${
+              isHorizontal ? 'rounded-r-[8px]' : 'rounded-t-[8px]'
+            }`}
+          >
+            {isHorizontal ? (
+              <>
+                {!isFirst && (
+                  <LeftConcaveTop
+                    style={{ color }}
+                    className="pointer-events-none absolute -top-[16px] left-0 h-[18px] w-[17px]"
+                  />
+                )}
+                {!isLast && (
+                  <LeftConcaveBottom
+                    style={{ color }}
+                    className="pointer-events-none absolute -bottom-[16px] left-0 h-[18px] w-[17px]"
+                  />
+                )}
+                <span
+                  className={`inline-flex items-center justify-center gap-3 -rotate-90 text-[14px] leading-none font-semibold tracking-[-0.01em] whitespace-nowrap ${
+                    isLightColor ? 'text-zinc-950' : 'text-white'
+                  }`}
+                >
+                  <span>{label}</span>
+                  <BinderSharpArrow
+                    className={`rotate-180 ${
+                      isLightColor ? 'text-zinc-950/90' : 'text-white/95'
+                    }`}
+                  />
+                </span>
+              </>
+            ) : (
+              <>
+                {!isFirst && (
+                  <BottomConcaveLeft
+                    style={{ color }}
+                    className="pointer-events-none absolute bottom-0 -left-[16px] h-[17px] w-[18px]"
+                  />
+                )}
+                {!isLast && (
+                  <BottomConcaveRight
+                    style={{ color }}
+                    className="pointer-events-none absolute -right-[16px] bottom-0 h-[17px] w-[18px]"
+                  />
+                )}
+                <span
+                  className={`inline-flex items-center justify-center gap-[18px] text-[16px] leading-none font-semibold tracking-[-0.01em] whitespace-nowrap ${
+                    isLightColor ? 'text-zinc-950' : 'text-white'
+                  }`}
+                >
+                  <BinderSharpArrow
+                    className={`translate-y-[0.5px] ${
+                      isLightColor ? 'text-zinc-950/90' : 'text-white/95'
+                    }`}
+                  />
+                  <span>{label}</span>
+                </span>
+              </>
+            )}
+          </motion.div>
+        </div>
+      )}
     </div>
   );
 }

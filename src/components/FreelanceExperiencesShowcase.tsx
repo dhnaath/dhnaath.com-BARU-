@@ -20,15 +20,15 @@ export function FreelanceExperiencesShowcase({
           ? 'Freelance Experience Cards'
           : 'Pengalaman Pekerja Lepas'
       }
-      className="flex w-full flex-wrap items-stretch justify-center gap-6 px-3 py-4 md:px-8"
+      className="flex w-full flex-wrap items-start justify-center gap-[10pt] px-3 py-3 md:px-6"
     >
       {/* MUF */}
-      <div className="w-full max-w-[550px]">
+      <div className="w-[138vw] md:w-[550px] experience-scale-mobile shrink-0">
         <ExperienceCard {...mufData} lang={lang} />
       </div>
 
       {/* Grab / Shopee / Maxim */}
-      <div className="w-full max-w-[550px]">
+      <div className="w-[138vw] md:w-[550px] experience-scale-mobile shrink-0">
         <ExperienceCard {...grabShopeeMaximData} lang={lang} />
       </div>
     </section>

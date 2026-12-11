@@ -34,7 +34,7 @@ export const grabShopeeMaximData: ExperienceCardProps = {
     'Arranged travel routes independently and managed time efficiently to maximize account performance and achieve daily targets.',
     'Complied with operational standards by using official attributes and maintaining vehicle conditions regularly to minimize technical obstacles on the road.',
   ],
-  image: '/images/eksternal/grab-1.webp',
+  image: '/images/eksternal/grab-2.webp',
   images: [
     '/images/eksternal/grab-2.webp',
     '/images/eksternal/grab-3.webp',

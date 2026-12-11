@@ -273,6 +273,110 @@ export const LIBRARY_CATEGORY_CONTENT: Record<string, RawCategoryEntry> = {
     ],
   },
 
+  affiliate: {
+    title: {
+      en: 'Curated Partner Tools, Platforms, and Workflows',
+      id: 'Kurasi Alat Mitra, Platform, dan Alur Kerja',
+    },
+    lead: {
+      en: 'Software, productivity ecosystems, and studio essentials tested in real daily operations.',
+      id: 'Perangkat lunak, ekosistem produktivitas, dan perlengkapan kerja yang telah teruji dalam praktik sehari-hari.',
+    },
+    metaLine: {
+      en: 'Partner Directory · Verified Daily Tools',
+      id: 'Direktori Mitra · Alat Harian Teruji',
+    },
+    sections: [
+      {
+        id: 'aff-sec-1',
+        heading: {
+          en: 'Interactive Arc Showcase · Tools & Partner Programs',
+          id: 'Etalase Lengkung Interaktif · Alat & Program Mitra',
+        },
+        dateOrMeta: {
+          en: 'Swipe or drag horizontally to browse partner collections',
+          id: 'Geser secara horizontal untuk menelusuri koleksi mitra',
+        },
+        paragraphs: {
+          en: [
+            'Every tool listed in this collection has been adopted inside live logistics, web engineering, or editorial production workflows.',
+          ],
+          id: [
+            'Setiap perangkat dalam koleksi ini dipilih berdasarkan pengalaman penggunaan langsung di proyek logistik, rekayasa web, dan produksi editorial.',
+          ],
+        },
+      },
+    ],
+  },
+
+  referral: {
+    title: {
+      en: 'Invite Codes, Starter Credits, and Community Perks',
+      id: 'Kode Undangan, Kredit Awal, dan Keuntungan Komunitas',
+    },
+    lead: {
+      en: 'Shared invitations, onboarding bonuses, and mutually beneficial membership links across trusted services.',
+      id: 'Undangan berbagi, bonus awal pengguna baru, dan tautan keanggotaan yang saling menguntungkan di layanan tepercaya.',
+    },
+    metaLine: {
+      en: 'Shared Invites · Verified Member Benefits',
+      id: 'Undangan Bersama · Manfaat Anggota Terverifikasi',
+    },
+    sections: [
+      {
+        id: 'ref-sec-1',
+        heading: {
+          en: 'Interactive Arc Showcase · Shared Perks & Credits',
+          id: 'Etalase Lengkung Interaktif · Keuntungan & Kredit Bersama',
+        },
+        dateOrMeta: {
+          en: 'Swipe or use category arrows to explore active referral cards',
+          id: 'Geser atau gunakan tombol panah untuk menjelajahi kartu referral',
+        },
+        paragraphs: {
+          en: [
+            'Use these curated referral invitations to unlock initial credits, waived onboarding fees, or extended trial perks.',
+          ],
+          id: [
+            'Gunakan tautan undangan terkurasi ini untuk memperoleh kredit awal, bebas biaya admin perdana, atau keuntungan keanggotaan tambahan.',
+          ],
+        },
+      },
+    ],
+  },
+
+  'social-media': {
+    title: {
+      en: 'Social Media Feed & Cross-Platform Channels',
+      id: 'Media Sosial & Kanal Lintas Platform',
+    },
+    lead: {
+      en: 'Horizontal snapshots across X, Facebook, Instagram, TikTok, and YouTube.',
+      id: 'Cuplikan unggahan horizontal dari X, Facebook, Instagram, TikTok, dan YouTube.',
+    },
+    metaLine: {
+      en: 'Social Directory · 5 Active Platforms',
+      id: 'Direktori Sosial · 5 Platform Aktif',
+    },
+    sections: [
+      {
+        id: 'soc-sec-1',
+        heading: {
+          en: 'Platform Highlights',
+          id: 'Sorotan Platform',
+        },
+        paragraphs: {
+          en: [
+            'Browse platform-specific horizontal streams directly inside the binder sheet.',
+          ],
+          id: [
+            'Telusuri deretan kartu unggahan setiap platform langsung di atas lembar binder.',
+          ],
+        },
+      },
+    ],
+  },
+
   // PAGE 3 — COLLABORATION
 };
 

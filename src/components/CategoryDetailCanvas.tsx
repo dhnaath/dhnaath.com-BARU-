@@ -16,6 +16,15 @@ import { LicensedExperiencesShowcase } from './LicensedExperiencesShowcase';
 import { RemoteExperiencesShowcase } from './RemoteExperiencesShowcase';
 import { WorkshopExperiencesShowcase } from './WorkshopExperiencesShowcase';
 import { OnTheJobTrainingExperienceCard } from './OnTheJobTrainingExperienceCard';
+import {
+  SarjanaTerapanLogistikShowcase,
+  type StlSectionId,
+} from '../stl/SarjanaTerapanLogistikShowcase';
+import ArcMarqueeSection from './ArcMarqueeSection';
+import AgendaCarousel from './AgendaCarousel';
+import { getQuotesAgendaItems } from '../data/quotesAgendaData';
+import CoverFlowSection from './CoverFlowSection';
+import SocialMediaSection from './SocialMediaSection';
 
 interface CategoryDetailCanvasProps {
   page: BinderPage;
@@ -51,54 +60,105 @@ export function CategoryDetailCanvas({
 
   const isCharacterCategory = tab.id === 'character';
   const isQuotesCategory = tab.id === 'quotes';
+  const isApproachCategory = tab.id === 'approach';
   const isCareerCategory = tab.id === 'career';
   const isOpportunitiesCategory = tab.id === 'opportunities';
   const isPeopleCategory = tab.id === 'people';
+  const isAffiliateOrReferral = tab.id === 'affiliate' || tab.id === 'referral';
+  const isSocialMediaShowcase =
+    tab.id === 'social-media' ||
+    (tab.id === 'profile' && activeLevel2Id === 'profile-contacts');
 
-  const isCareerLightBody = activeSubTab
+  const isLightSurface = activeSubTab
     ? Boolean(activeSubTab.isLight)
     : Boolean(tab.isLight);
+
+  const mixHexWithBlack = (hex: string, amount = 0.45): string => {
+    const clean = hex.replace('#', '');
+    if (clean.length !== 6) return '#18181B';
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    if ([r, g, b].some(Number.isNaN)) return '#18181B';
+    const dr = Math.round(r * (1 - amount));
+    const dg = Math.round(g * (1 - amount));
+    const db = Math.round(b * (1 - amount));
+    return `#${dr.toString(16).padStart(2, '0')}${dg.toString(16).padStart(2, '0')}${db.toString(16).padStart(2, '0')}`;
+  };
+
+  const mixHexWithWhiteLocal = (hex: string, amount = 0.42): string => {
+    const clean = hex.replace('#', '');
+    if (clean.length !== 6) return '#F4F4F5';
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    if ([r, g, b].some(Number.isNaN)) return '#F4F4F5';
+    const lr = Math.round(r + (255 - r) * amount);
+    const lg = Math.round(g + (255 - g) * amount);
+    const lb = Math.round(b + (255 - b) * amount);
+    return `#${lr.toString(16).padStart(2, '0')}${lg.toString(16).padStart(2, '0')}${lb.toString(16).padStart(2, '0')}`;
+  };
+
   const accentColor = isCareerCategory
-    ? isCareerLightBody
+    ? isLightSurface
       ? '#132B4F'
       : '#DCEBFF'
-    : getAccessibleAccentColor(typo.accentColor, isDark);
+    : isLightSurface
+      ? mixHexWithBlack(typo.accentColor, 0.45)
+      : mixHexWithWhiteLocal(getAccessibleAccentColor(typo.accentColor, true), 0.36);
 
-  const bodyPrimaryText = isCareerCategory
-    ? isCareerLightBody
-      ? 'text-zinc-950'
-      : 'text-white'
-    : 'text-zinc-950 dark:text-[#E8E4DC]';
-  const bodyCopyText = isCareerCategory
-    ? isCareerLightBody
-      ? 'text-zinc-950/90'
-      : 'text-white/90'
-    : 'text-zinc-800 dark:text-zinc-200';
-  const bodySecondaryText = isCareerCategory
-    ? isCareerLightBody
-      ? 'text-zinc-950/75'
-      : 'text-white/80'
-    : 'text-zinc-700 dark:text-zinc-300';
-  const bodyMutedText = isCareerCategory
-    ? isCareerLightBody
-      ? 'text-zinc-950/65'
-      : 'text-white/70'
-    : 'text-zinc-600 dark:text-zinc-400';
-  const bodySubtleText = isCareerCategory
-    ? isCareerLightBody
-      ? 'text-zinc-950/55'
-      : 'text-white/60'
-    : 'text-zinc-500 dark:text-zinc-400';
-  const bodyDividerBorder = isCareerCategory
-    ? isCareerLightBody
-      ? 'border-zinc-950/15'
-      : 'border-white/15'
-    : 'border-zinc-950/10 dark:border-white/10';
-  const bodySectionDivider = isCareerCategory
-    ? isCareerLightBody
-      ? 'border-zinc-950/12'
-      : 'border-white/12'
-    : 'border-zinc-950/8 dark:border-white/8';
+  const bodyPrimaryText = isLightSurface ? 'text-zinc-950' : 'text-white';
+  const bodyCopyText = isLightSurface ? 'text-zinc-950/90' : 'text-white/90';
+  const bodySecondaryText = isLightSurface ? 'text-zinc-950/75' : 'text-white/80';
+  const bodyMutedText = isLightSurface ? 'text-zinc-950/65' : 'text-white/70';
+  const bodySubtleText = isLightSurface ? 'text-zinc-950/55' : 'text-white/60';
+  const bodyDividerBorder = isLightSurface ? 'border-zinc-950/15' : 'border-white/15';
+  const bodySectionDivider = isLightSurface ? 'border-zinc-950/12' : 'border-white/12';
+
+  const educationSectionMap: Record<string, StlSectionId> = {
+    'education-university': 'beranda',
+    'education-major': 'akademik',
+    'education-courses': 'akademik',
+    'education-thesis': 'skripsi',
+    'education-campus': 'galeri',
+  };
+
+  if (
+    tab.id === 'education' &&
+    activeLevel2Id &&
+    activeLevel2Id in educationSectionMap
+  ) {
+    const initialSection = educationSectionMap[activeLevel2Id];
+    return (
+      <motion.div
+        key={`${tab.id}-stl-${language}`}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-auto relative z-20 flex h-full w-full flex-col p-0"
+      >
+        <div
+          ref={scrollContainerRef}
+          data-scrollable-folio="true"
+          className="flex h-full w-full flex-col overflow-y-auto overscroll-contain bg-[#EADBC8]"
+        >
+          <SarjanaTerapanLogistikShowcase
+            initialSection={initialSection}
+            scrollContainerRef={scrollContainerRef}
+          />
+        </div>
+        {/* Feathered liquid-glass mist so TopPerchedBar blends seamlessly into the hero photo and scrolled sections */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-[88px] bg-gradient-to-b from-[#FAF8F4]/78 via-[#FAF8F4]/42 to-transparent backdrop-blur-[10px] [mask-image:linear-gradient(to_bottom,black_0%,black_56%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_56%,transparent_100%)] md:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[56px] bg-gradient-to-l from-[#FAF8F4]/80 via-[#FAF8F4]/44 to-transparent backdrop-blur-[8px] [mask-image:linear-gradient(to_left,black_0%,black_56%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_left,black_0%,black_56%,transparent_100%)] md:hidden"
+        />
+      </motion.div>
+    );
+  }
 
   if (
     isCareerCategory &&
@@ -116,7 +176,7 @@ export function CategoryDetailCanvas({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-auto relative z-20 flex h-full w-full flex-col pt-12 pr-[44px] pb-4 pl-0 md:px-0 md:pt-[64px] md:pb-6"
+        className="pointer-events-auto relative z-20 flex h-full w-full flex-col pt-12 pr-[44px] pb-4 pl-0 md:px-0 md:pt-[66.8px] md:pb-6"
       >
         <div
           ref={scrollContainerRef}
@@ -124,7 +184,7 @@ export function CategoryDetailCanvas({
           style={{ fontFamily: GLOBAL_BODY_TYPOGRAPHY.fontStack }}
           className="flex h-full w-full flex-col overflow-y-auto overscroll-contain bg-transparent"
         >
-          <div className="my-auto w-full">
+          <div className="w-full mobile-scale-main">
             {activeLevel2Id === 'career-freelance' ? (
               <FreelanceExperiencesShowcase lang={language} />
             ) : activeLevel2Id === 'career-remote' ? (
@@ -146,28 +206,124 @@ export function CategoryDetailCanvas({
     );
   }
 
+  if (isAffiliateOrReferral) {
+    return (
+      <motion.div
+        key={`${tab.id}-${activeLevel2Id ?? 'overview'}-${language}`}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-auto relative z-20 flex h-full w-full flex-col pt-10 pr-[44px] pb-4 pl-0 md:px-0 md:pt-[64px] md:pb-6"
+      >
+        <div
+          ref={scrollContainerRef}
+          data-scrollable-folio="true"
+          style={{ fontFamily: GLOBAL_BODY_TYPOGRAPHY.fontStack }}
+          className="flex h-full w-full flex-col justify-start overflow-y-auto overscroll-contain bg-transparent pt-2 md:pt-4"
+        >
+          <ArcMarqueeSection
+            tabId={tab.id as 'affiliate' | 'referral'}
+            activeLevel2Id={activeLevel2Id}
+            language={language}
+            isLightSurface={isLightSurface}
+          />
+        </div>
+      </motion.div>
+    );
+  }
+
+  if (isQuotesCategory) {
+    const quotesAgendaItems = getQuotesAgendaItems(activeLevel2Id, language);
+    const activeQuoteLabel = activeSubTab ? activeSubTab.label : tab.label;
+
+    return (
+      <motion.div
+        key={`${tab.id}-${activeLevel2Id ?? 'overview'}-${language}`}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-auto relative z-20 flex h-full w-full flex-col pt-10 pr-[44px] pb-4 pl-0 md:px-0 md:pt-[64px] md:pb-6"
+      >
+        <div
+          ref={scrollContainerRef}
+          data-scrollable-folio="true"
+          style={{ fontFamily: GLOBAL_BODY_TYPOGRAPHY.fontStack }}
+          className="flex h-full w-full flex-col justify-center overflow-y-auto overscroll-contain bg-transparent px-0 py-4 md:py-6"
+        >
+          <AgendaCarousel
+            items={quotesAgendaItems}
+            intervalMs={5000}
+            headingLabel={activeQuoteLabel}
+            featuredLabel={isId ? 'Sorotan:' : 'Featured:'}
+          />
+        </div>
+      </motion.div>
+    );
+  }
+
+  if (isApproachCategory) {
+    return (
+      <motion.div
+        key={`${tab.id}-${activeLevel2Id ?? 'overview'}-${language}`}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-auto relative z-20 flex h-full w-full flex-col pt-10 pr-[44px] pb-4 pl-0 md:px-0 md:pt-[64px] md:pb-6"
+      >
+        <div
+          ref={scrollContainerRef}
+          data-scrollable-folio="true"
+          style={{ fontFamily: GLOBAL_BODY_TYPOGRAPHY.fontStack }}
+          className="flex h-full w-full flex-col justify-center overflow-y-auto overscroll-contain bg-transparent"
+        >
+          <CoverFlowSection
+            activeLevel2Id={activeLevel2Id}
+            isLightSurface={isLightSurface}
+          />
+        </div>
+      </motion.div>
+    );
+  }
+
+  if (isSocialMediaShowcase) {
+    return (
+      <motion.div
+        key={`${tab.id}-${activeLevel2Id ?? 'overview'}-${language}`}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-auto relative z-20 flex h-full w-full flex-col pt-10 pr-[44px] pb-4 pl-0 md:px-0 md:pt-[64px] md:pb-6"
+      >
+        <div
+          ref={scrollContainerRef}
+          data-scrollable-folio="true"
+          style={{ fontFamily: GLOBAL_BODY_TYPOGRAPHY.fontStack }}
+          className="flex h-full w-full flex-col justify-start overflow-y-auto overscroll-contain bg-transparent"
+        >
+          <SocialMediaSection
+            activeLevel2Id={activeLevel2Id}
+            language={language}
+            isLightSurface={isLightSurface}
+          />
+        </div>
+      </motion.div>
+    );
+  }
+
   return (
     <motion.div
       key={`${tab.id}-${activeLevel2Id ?? 'overview'}-${language}`}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-      className={
-        isCareerCategory
-          ? 'pointer-events-auto relative z-20 flex h-full w-full flex-col pt-3 pr-[44px] pb-3 pl-0 md:px-0 md:pt-[64px] md:pb-6'
-          : 'pointer-events-auto relative z-20 flex h-full w-full flex-col pt-3 pr-[44px] pb-3 pl-3 md:px-8 md:pt-[64px] md:pb-6 lg:px-12'
-      }
+      className="pointer-events-auto relative z-20 flex h-full w-full flex-col pt-3 pr-[44px] pb-3 pl-0 md:px-0 md:pt-[64px] md:pb-6"
     >
-      {/* Reading Sheet (transparent & seamless directly on body for Career; framed Ivory Sheet for other categories) */}
+      {/* Reading Sheet embedded seamlessly directly on the colored binder background */}
       <div
         ref={scrollContainerRef}
         data-scrollable-folio="true"
         style={{ fontFamily: GLOBAL_BODY_TYPOGRAPHY.fontStack }}
-        className={
-          isCareerCategory
-            ? `mx-auto flex h-full w-full max-w-[1160px] flex-col overflow-y-auto overscroll-contain bg-transparent px-5 pt-6 pb-12 md:px-12 md:pt-8 md:pb-16 lg:px-16 ${bodyPrimaryText}`
-            : 'mx-auto flex h-full w-full max-w-[1160px] flex-col overflow-y-auto overscroll-contain rounded-[10px] border border-zinc-950/10 bg-[#FAF8F4] px-5 pt-12 pb-12 text-[#1C1B18] shadow-[0_8px_30px_rgba(9,9,11,0.08)] md:px-12 md:pt-9 md:pb-16 lg:px-16 dark:border-white/10 dark:bg-[#171A1D] dark:text-[#E8E4DC]'
-        }
+        className={`mx-auto flex h-full w-full max-w-[1160px] flex-col overflow-y-auto overscroll-contain bg-transparent px-5 pt-6 pb-12 md:px-12 md:pt-8 md:pb-16 lg:px-16 ${bodyPrimaryText}`}
       >
         <div className="mx-auto w-full max-w-[820px]">
           {/* Breadcrumb & Level Navigation (strictly Source Sans 3) */}
@@ -179,24 +335,14 @@ export function CategoryDetailCanvas({
               type="button"
               onClick={onCollapseToHome}
               className={`cursor-pointer transition-colors focus:outline-none focus-visible:underline ${
-                isCareerCategory
-                  ? isCareerLightBody
-                    ? 'hover:text-zinc-950'
-                    : 'hover:text-white'
-                  : 'hover:text-zinc-950 dark:hover:text-white'
+                isLightSurface ? 'hover:text-zinc-950' : 'hover:text-white'
               }`}
             >
               {page.label}
             </button>
             <span
               aria-hidden="true"
-              className={
-                isCareerCategory
-                  ? isCareerLightBody
-                    ? 'text-zinc-950/40'
-                    : 'text-white/45'
-                  : 'text-zinc-400 dark:text-zinc-600'
-              }
+              className={isLightSurface ? 'text-zinc-950/40' : 'text-white/45'}
             >
               /
             </span>
@@ -205,11 +351,7 @@ export function CategoryDetailCanvas({
               onClick={() => onSelectLevel2(null)}
               style={{ color: !activeSubTab ? accentColor : undefined }}
               className={`cursor-pointer transition-colors focus:outline-none focus-visible:underline ${
-                isCareerCategory
-                  ? isCareerLightBody
-                    ? 'hover:text-zinc-950'
-                    : 'hover:text-white'
-                  : 'hover:text-zinc-950 dark:hover:text-white'
+                isLightSurface ? 'hover:text-zinc-950' : 'hover:text-white'
               } ${!activeSubTab ? 'font-semibold' : 'font-normal'}`}
             >
               {tab.label}
@@ -218,13 +360,7 @@ export function CategoryDetailCanvas({
               <>
                 <span
                   aria-hidden="true"
-                  className={
-                    isCareerCategory
-                      ? isCareerLightBody
-                        ? 'text-zinc-950/40'
-                        : 'text-white/45'
-                      : 'text-zinc-400 dark:text-zinc-600'
-                  }
+                  className={isLightSurface ? 'text-zinc-950/40' : 'text-white/45'}
                 >
                   /
                 </span>
@@ -256,13 +392,7 @@ export function CategoryDetailCanvas({
                   </span>
                   <span
                     aria-hidden="true"
-                    className={
-                      isCareerCategory
-                        ? isCareerLightBody
-                          ? 'text-zinc-950/40'
-                          : 'text-white/45'
-                        : 'text-zinc-400 dark:text-zinc-600'
-                    }
+                    className={isLightSurface ? 'text-zinc-950/40' : 'text-white/45'}
                   >
                     ·
                   </span>
@@ -318,87 +448,19 @@ export function CategoryDetailCanvas({
                   categoryId={tab.id}
                   variant="full"
                   motifSlot="primary"
-                  isDark={isCareerCategory ? !isCareerLightBody : isDark}
+                  isDark={!isLightSurface}
                   className="h-14 w-14 md:h-20 md:w-20"
                 />
                 <CategoryMotifSvg
                   categoryId={tab.id}
                   variant="full"
                   motifSlot="secondary"
-                  isDark={isCareerCategory ? !isCareerLightBody : isDark}
+                  isDark={!isLightSurface}
                   className="h-14 w-14 md:h-20 md:w-20"
                 />
               </div>
             </div>
           </header>
-
-          {/* In-sheet Level 2 Navigation Tabs (allows direct 1-click exploration on both 390px and 1440px) */}
-          <div
-            role="navigation"
-            aria-label={
-              isId
-                ? `Subbagian ${tab.label}`
-                : `${tab.label} Subsections`
-            }
-            className={`flex flex-wrap items-center gap-1.5 border-b py-3.5 ${bodyDividerBorder}`}
-          >
-            <button
-              type="button"
-              onClick={() => onSelectLevel2(null)}
-              style={{
-                color: !activeSubTab ? accentColor : undefined,
-                borderBottomColor: !activeSubTab ? accentColor : 'transparent',
-              }}
-              className={`cursor-pointer border-b-2 px-2.5 py-1.5 text-[14.5px] whitespace-nowrap transition-colors focus:outline-none ${
-                isCareerCategory
-                  ? isCareerLightBody
-                    ? 'focus-visible:ring-2 focus-visible:ring-zinc-950'
-                    : 'focus-visible:ring-2 focus-visible:ring-white'
-                  : 'focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-white'
-              } ${
-                !activeSubTab
-                  ? 'font-semibold'
-                  : isCareerCategory
-                    ? isCareerLightBody
-                      ? 'font-normal text-zinc-950/65 hover:text-zinc-950'
-                      : 'font-normal text-white/70 hover:text-white'
-                    : 'font-normal text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
-              }`}
-            >
-              {isId ? 'Ringkasan' : 'Overview'}
-            </button>
-            {tab.subTabs.map((sub) => {
-              const selected = sub.id === activeLevel2Id;
-              return (
-                <button
-                  key={sub.id}
-                  type="button"
-                  onClick={() => onSelectLevel2(sub.id)}
-                  style={{
-                    color: selected ? accentColor : undefined,
-                    borderBottomColor: selected ? accentColor : 'transparent',
-                  }}
-                  className={`cursor-pointer border-b-2 px-2.5 py-1.5 text-[14.5px] whitespace-nowrap transition-colors focus:outline-none ${
-                    isCareerCategory
-                      ? isCareerLightBody
-                        ? 'focus-visible:ring-2 focus-visible:ring-zinc-950'
-                        : 'focus-visible:ring-2 focus-visible:ring-white'
-                      : 'focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-white'
-                  } ${
-                    selected
-                      ? 'font-semibold'
-                      : isCareerCategory
-                        ? isCareerLightBody
-                          ? 'font-normal text-zinc-950/65 hover:text-zinc-950'
-                          : 'font-normal text-white/70 hover:text-white'
-                        : 'font-normal text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
-                  }`}
-                >
-                  {sub.label}
-                </button>
-              );
-            })}
-          </div>
 
           {/* Reading Sections Body */}
           <div
@@ -427,11 +489,7 @@ export function CategoryDetailCanvas({
                     fontSize: 'clamp(1.375rem, 0.55vw + 1.2rem, 1.8125rem)',
                     lineHeight: 1.22,
                   }}
-                  className={`max-w-[34ch] tracking-[-0.01em] ${
-                    isCareerCategory
-                      ? bodyPrimaryText
-                      : 'text-zinc-950 dark:text-zinc-50'
-                  }`}
+                  className={`max-w-[34ch] tracking-[-0.01em] ${bodyPrimaryText}`}
                 >
                   {section.heading}
                 </h2>
@@ -467,7 +525,7 @@ export function CategoryDetailCanvas({
                       <span
                         aria-hidden="true"
                         className={
-                          isCareerLightBody ? 'text-zinc-950/40' : 'text-white/45'
+                          isLightSurface ? 'text-zinc-950/40' : 'text-white/45'
                         }
                       >
                         ·
@@ -485,7 +543,7 @@ export function CategoryDetailCanvas({
 
                 {/* Opportunities Special Rule: Type, Location, Deadline & plain-text Open/Terbuka status in Source Sans 3 Regular */}
                 {isOpportunitiesCategory && (
-                  <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14.5px] leading-[1.45] font-normal text-zinc-600 tabular-nums dark:text-zinc-400">
+                  <div className={`mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14.5px] leading-[1.45] font-normal tabular-nums ${bodyMutedText}`}>
                     {section.statusText && (
                       <span
                         style={{ color: accentColor }}
@@ -517,7 +575,7 @@ export function CategoryDetailCanvas({
 
                 {/* Portfolio Special Rule: Contribution role & year in Source Sans 3 */}
                 {!isCareerCategory && (section.roleOrOrg || section.period) && (
-                  <p className="mt-2 text-[14.5px] leading-[1.45] font-normal text-zinc-600 tabular-nums dark:text-zinc-400">
+                  <p className={`mt-2 text-[14.5px] leading-[1.45] font-normal tabular-nums ${bodyMutedText}`}>
                     {[section.roleOrOrg, section.period]
                       .filter(Boolean)
                       .join(' · ')}
@@ -528,9 +586,7 @@ export function CategoryDetailCanvas({
                 {section.dateOrMeta && (
                   <p
                     className={`mt-2 text-[14.5px] leading-[1.45] font-normal tabular-nums ${
-                      isPeopleCategory
-                        ? 'text-zinc-600 dark:text-zinc-400'
-                        : 'text-zinc-500 dark:text-zinc-400'
+                      isPeopleCategory ? bodyMutedText : bodySubtleText
                     }`}
                   >
                     {section.dateOrMeta}
@@ -553,8 +609,8 @@ export function CategoryDetailCanvas({
                       {section.quoteText}
                     </p>
                     {(section.quoteAttribution || section.quoteSource) && (
-                      <footer className="mt-3 text-[14.5px] font-normal text-zinc-600 dark:text-zinc-400">
-                        <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                      <footer className={`mt-3 text-[14.5px] font-normal ${bodyMutedText}`}>
+                        <span className={`font-semibold ${bodyPrimaryText}`}>
                           {section.quoteAttribution}
                         </span>
                         {section.quoteSource && (
@@ -569,7 +625,9 @@ export function CategoryDetailCanvas({
                 {section.mediaImage && (
                   <figure className="mt-5 mb-5">
                     <div
-                      className={`overflow-hidden rounded-[8px] border border-zinc-950/10 bg-zinc-200/60 dark:border-white/10 dark:bg-zinc-900 ${
+                      className={`overflow-hidden rounded-[8px] border ${bodyDividerBorder} ${
+                        isLightSurface ? 'bg-zinc-950/5' : 'bg-white/10'
+                      } ${
                         section.mediaAspect === 'book'
                           ? 'aspect-[3/4] w-full max-w-[230px]'
                           : section.mediaAspect === 'square'
@@ -585,7 +643,7 @@ export function CategoryDetailCanvas({
                       />
                     </div>
                     {section.mediaCaption && (
-                      <figcaption className="mt-2.5 max-w-[60ch] text-[14px] leading-[1.45] font-normal text-zinc-500 dark:text-zinc-400">
+                      <figcaption className={`mt-2.5 max-w-[60ch] text-[14px] leading-[1.45] font-normal ${bodySubtleText}`}>
                         {section.mediaCaption}
                       </figcaption>
                     )}
@@ -611,11 +669,7 @@ export function CategoryDetailCanvas({
                         fontFamily: GLOBAL_BODY_TYPOGRAPHY.fontStack,
                       }}
                       className={`list-disc space-y-2.5 pl-5 text-[16px] leading-[1.62] font-normal md:text-[17px] ${bodyCopyText} ${
-                        isCareerCategory
-                          ? isCareerLightBody
-                            ? 'marker:text-zinc-950/50'
-                            : 'marker:text-white/55'
-                          : 'marker:text-zinc-400 dark:marker:text-zinc-500'
+                        isLightSurface ? 'marker:text-zinc-950/50' : 'marker:text-white/55'
                       }`}
                     >
                       {section.bullets.map((item, bIdx) => (

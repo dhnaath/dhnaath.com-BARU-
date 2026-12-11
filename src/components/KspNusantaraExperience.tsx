@@ -11,7 +11,6 @@ export const KspNusantaraExperience = memo(function KspNusantaraExperience({
   companyLogo,
   companyLogoDark,
   companyUrl,
-  description,
   tagColor = '#F57C00',
   positions,
   lang = 'id',
@@ -42,10 +41,10 @@ export const KspNusantaraExperience = memo(function KspNusantaraExperience({
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-lg bg-[#F2F0EF] shadow-md transition-shadow hover:shadow-lg dark:bg-[#3D3D3D]">
       {/* Header with Logo and Company */}
-      <div className="flex items-center justify-between gap-4 px-6 py-2.5 transition-colors sm:py-3 dark:bg-[#3D3D3D]">
-        <div className="flex items-center gap-4 sm:gap-5">
+      <div className="flex items-center justify-between gap-3 px-5 py-1.5 transition-colors sm:py-2 dark:bg-[#3D3D3D]">
+        <div className="flex items-center gap-3 sm:gap-3.5">
           {companyLogo && (
-            <div className="flex h-[72px] w-24 shrink-0 items-center justify-center sm:h-[90px] sm:w-[120px]">
+            <div className="flex h-[52px] w-20 shrink-0 items-center justify-center sm:h-[60px] sm:w-[92px]">
               {!lightLogoError ? (
                 <img
                   src={companyLogo}
@@ -60,7 +59,7 @@ export const KspNusantaraExperience = memo(function KspNusantaraExperience({
               ) : (
                 <div
                   style={{ borderColor: tagColor, color: tagColor }}
-                  className={`flex h-12 w-20 items-center justify-center rounded-md border border-dashed text-xs font-semibold tracking-wide dark:bg-[#2F3134] ${
+                  className={`flex h-10 w-16 items-center justify-center rounded-md border border-dashed text-xs font-semibold tracking-wide dark:bg-[#2F3134] ${
                     companyLogoDark ? 'dark:hidden' : ''
                   }`}
                 >
@@ -81,7 +80,7 @@ export const KspNusantaraExperience = memo(function KspNusantaraExperience({
                 ) : (
                   <div
                     style={{ borderColor: tagColor, color: tagColor }}
-                    className="hidden h-12 w-20 items-center justify-center rounded-md border border-dashed text-xs font-semibold tracking-wide dark:flex dark:bg-[#2F3134]"
+                    className="hidden h-10 w-16 items-center justify-center rounded-md border border-dashed text-xs font-semibold tracking-wide dark:flex dark:bg-[#2F3134]"
                   >
                     {monogram}
                   </div>
@@ -89,7 +88,7 @@ export const KspNusantaraExperience = memo(function KspNusantaraExperience({
             </div>
           )}
           <div>
-            <h3 className="whitespace-pre-line font-serif text-xl text-[#222222] dark:text-[#F2F0EF]">
+            <h3 className="whitespace-pre-line font-serif text-[17px] leading-[1.28] text-[#222222] sm:text-[18.5px] dark:text-[#F2F0EF]">
               {company}
             </h3>
           </div>
@@ -107,7 +106,7 @@ export const KspNusantaraExperience = memo(function KspNusantaraExperience({
             className="ml-auto flex shrink-0 items-center justify-center text-[#5B6572] transition-colors hover:text-[#222222] dark:text-[#F2F0EF]/70 dark:hover:text-[#F2F0EF]"
             onClick={(e) => e.stopPropagation()}
           >
-            <ExternalLinkIcon size={20} />
+            <ExternalLinkIcon size={18} />
           </a>
         )}
       </div>
@@ -121,18 +120,6 @@ export const KspNusantaraExperience = memo(function KspNusantaraExperience({
         />
         <div>
           <ExperienceTimeline positions={positions} lang={lang} />
-          {description && (
-            <div className="px-6 pb-5 dark:bg-[#3D3D3D]">
-              <p className="flex items-center gap-2 border-t border-black/10 pt-3 text-xs font-medium text-[#5B6572] dark:border-white/10 dark:text-[#F2F0EF]/75">
-                <span
-                  style={{ backgroundColor: tagColor }}
-                  className="inline-block h-2 w-2 shrink-0 rounded-full"
-                  aria-hidden="true"
-                />
-                <span>{description.replace(/;\s*/g, ' · ')}</span>
-              </p>
-            </div>
-          )}
         </div>
       </div>
     </div>

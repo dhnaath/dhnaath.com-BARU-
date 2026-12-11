@@ -6,3 +6,7 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Sisa AI Studio (jangan ikut ter-commit)
+.aistudio/
+public/assets/aistudio/

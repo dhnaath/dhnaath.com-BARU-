@@ -283,6 +283,48 @@ function renderFullMotif(
         </>
       );
 
+    case 'affiliate':
+      return (
+        <>
+          {/* Interlocking chain links for partner affiliate ecosystem */}
+          <rect x="18" y="36" width="38" height="24" rx="12" stroke={primary} />
+          <rect
+            x="40"
+            y="36"
+            width="38"
+            height="24"
+            rx="12"
+            stroke={accent}
+            fill={accent}
+            fillOpacity={0.12}
+          />
+          <circle cx="48" cy="48" r="3.5" stroke={accent} fill={accent} />
+        </>
+      );
+
+    case 'referral':
+      return (
+        <>
+          {/* Shared invitation pass with outward sparkle vector */}
+          <path d="M 18 28 H 70 V 74 H 18 Z" stroke={primary} />
+          <path d="M 28 42 H 54" stroke={primary} />
+          <path d="M 28 54 H 46" stroke={primary} />
+          <path d="M 56 20 H 80 V 44" stroke={accent} />
+          <path d="M 54 46 L 80 20" stroke={accent} />
+        </>
+      );
+
+    case 'social-media':
+      return (
+        <>
+          {/* Multi-channel broadcast window with radiating pulse */}
+          <rect x="16" y="24" width="52" height="52" rx="10" stroke={primary} />
+          <circle cx="42" cy="50" r="9" stroke={accent} fill={accent} fillOpacity={0.14} />
+          <path d="M 58 18 A 18 18 0 0 1 78 38" stroke={accent} />
+          <path d="M 58 26 A 10 10 0 0 1 70 38" stroke={accent} />
+        </>
+      );
+
     case 'exchange':
       return (
         <>
@@ -542,6 +584,32 @@ function renderCompactMotif(
           <path d="M 12.3 10.6 L 19 14.5" stroke={primary} />
           <path d="M 11.6 22 L 19 18" stroke={primary} />
           <rect x="19" y="12.5" width="7" height="7" stroke={accent} />
+        </>
+      );
+
+    case 'affiliate':
+      return (
+        <>
+          <rect x="5.5" y="12" width="13" height="8" rx="4" stroke={primary} />
+          <rect x="13.5" y="12" width="13" height="8" rx="4" stroke={accent} />
+        </>
+      );
+
+    case 'referral':
+      return (
+        <>
+          <path d="M 6 9 H 23 V 25 H 6 Z" stroke={primary} />
+          <path d="M 18.5 6.5 H 26.5 V 14.5" stroke={accent} />
+          <path d="M 17.5 15.5 L 26.5 6.5" stroke={accent} />
+        </>
+      );
+
+    case 'social-media':
+      return (
+        <>
+          <rect x="5.5" y="8" width="17" height="17" rx="3.5" stroke={primary} />
+          <circle cx="14" cy="16.5" r="3" stroke={accent} />
+          <path d="M 19.5 6 A 6.5 6.5 0 0 1 26 12.5" stroke={accent} />
         </>
       );
 
@@ -873,6 +941,39 @@ function renderFullSecondaryMotif(
         </>
       );
 
+    case 'affiliate':
+      return (
+        <>
+          {/* Two paired partner nodes joined by emerald bridge */}
+          <circle cx="28" cy="48" r="11" stroke={primary} />
+          <circle cx="68" cy="48" r="11" stroke={primary} />
+          <path d="M 39 48 H 57" stroke={accent} />
+          <circle cx="48" cy="48" r="3.5" stroke={accent} fill={accent} />
+        </>
+      );
+
+    case 'referral':
+      return (
+        <>
+          {/* Shared voucher ticket silhouette */}
+          <path d="M 18 30 H 78 V 43 A 5 5 0 0 0 78 53 V 66 H 18 V 53 A 5 5 0 0 0 18 43 Z" stroke={primary} />
+          <path d="M 38 30 V 66" stroke={accent} />
+          <circle cx="58" cy="48" r="6.5" stroke={accent} fill={accent} fillOpacity={0.16} />
+        </>
+      );
+
+    case 'social-media':
+      return (
+        <>
+          {/* Three horizontal feed nodes linked along a live stream */}
+          <circle cx="24" cy="48" r="8" stroke={primary} />
+          <circle cx="48" cy="30" r="8" stroke={accent} fill={accent} fillOpacity={0.14} />
+          <circle cx="72" cy="56" r="8" stroke={primary} />
+          <path d="M 30.5 43 L 41.5 34.5" stroke={accent} />
+          <path d="M 54 35.5 L 66 50" stroke={primary} />
+        </>
+      );
+
     case 'exchange':
       return (
         <>
@@ -1107,6 +1208,35 @@ function renderCompactSecondaryMotif(
           <path d="M 16 5.5 V 26.5" stroke={primary} />
           <path d="M 5.5 16 H 26.5" stroke={primary} />
           <path d="M 21.5 7.5 L 25 11 L 21.5 14.5 L 18 11 Z" stroke={accent} />
+        </>
+      );
+
+    case 'affiliate':
+      return (
+        <>
+          <circle cx="9.5" cy="16" r="4" stroke={primary} />
+          <circle cx="22.5" cy="16" r="4" stroke={primary} />
+          <path d="M 13.5 16 H 18.5" stroke={accent} />
+        </>
+      );
+
+    case 'referral':
+      return (
+        <>
+          <path d="M 6 9.5 H 26 V 22.5 H 6 Z" stroke={primary} />
+          <path d="M 13 9.5 V 22.5" stroke={accent} />
+          <circle cx="19.5" cy="16" r="2.2" stroke={accent} />
+        </>
+      );
+
+    case 'social-media':
+      return (
+        <>
+          <circle cx="8" cy="16" r="2.8" stroke={primary} />
+          <circle cx="16" cy="10" r="2.8" stroke={accent} />
+          <circle cx="24" cy="19" r="2.8" stroke={primary} />
+          <path d="M 10.2 14.2 L 13.8 11.6" stroke={accent} />
+          <path d="M 18.2 11.8 L 21.8 17" stroke={primary} />
         </>
       );
 

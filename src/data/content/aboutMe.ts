@@ -394,6 +394,338 @@ export const ABOUT_ME_DETAIL_CONTENT: Record<string, RawCategoryEntry> = {
     ],
   },
 
+  'biography-roots': {
+    title: {
+      en: 'Roots: Pontianak and the Environment That Shaped Me',
+      id: 'Asal: Pontianak dan Lingkungan yang Membentuk Diri',
+    },
+    lead: {
+      en: 'The place where I was raised, the family atmosphere, and the neighborhood rhythms that left a lasting imprint.',
+      id: 'Tempat dibesarkan, suasana keluarga, serta lingkungan keseharian di Kalimantan Barat yang meninggalkan kesan mendalam.',
+    },
+    metaLine: {
+      en: 'Biography · Roots · Pontianak, West Kalimantan',
+      id: 'Biografi · Asal · Pontianak, Kalimantan Barat',
+    },
+    sections: [
+      {
+        id: 'roots-1',
+        heading: {
+          en: 'Growing Up by the Kapuas',
+          id: 'Tumbuh di Kota Khatulistiwa',
+        },
+        dateOrMeta: { en: 'Pontianak · Early Environment', id: 'Pontianak · Lingkungan Awal' },
+        paragraphs: {
+          en: [
+            'Growing up in Pontianak taught me early on how geography shapes daily rhythm—from river crossings and port logistics to warm, practical family conversations at home.',
+            'Those early surroundings nurtured a quiet steadiness: observing how things move, caring for small details, and staying grounded regardless of how far later journeys reach.',
+          ],
+          id: [
+            'Tumbuh besar di Pontianak mengenalkan saya sejak dini pada bagaimana geografi membentuk ritme hidup—dari jalur sungai dan distribusi barang hingga suasana keluarga yang hangat dan bersahaja di rumah.',
+            'Lingkungan awal tersebut menumbuhkan ketenangan yang membumi: terbiasa mengamati bagaimana segala sesuatu bergerak, merawat hal-hal kecil, dan menjaga pijakan ke mana pun langkah pergi.',
+          ],
+        },
+      },
+    ],
+  },
+
+  'biography-chapters': {
+    title: {
+      en: 'Chapters: Moving Away, Studying Logistics, and Living Independently',
+      id: 'Babak: Saat Mulai Merantau hingga Hidup Mandiri',
+    },
+    lead: {
+      en: 'Distinct seasons of life—from leaving West Kalimantan for Bandung to stepping into independent operational work.',
+      id: 'Fase-fase kehidupan dengan tema tersendiri—mulai dari Saat Mulai Merantau ke Bandung hingga Tahun Pertama Hidup Mandiri.',
+    },
+    metaLine: {
+      en: 'Biography · Chapters · 2022–Present',
+      id: 'Biografi · Babak · 2022–Sekarang',
+    },
+    sections: [
+      {
+        id: 'chapters-1',
+        heading: {
+          en: 'Chapter I: Saat Mulai Merantau (Bandung, 2022)',
+          id: 'Babak I: Saat Mulai Merantau (Bandung, 2022)',
+        },
+        dateOrMeta: { en: '2022–2025 · Bandung, West Java', id: '2022–2025 · Bandung, Jawa Barat' },
+        paragraphs: {
+          en: [
+            'Moving from Pontianak to Bandung to pursue D4 Business Logistics at ULBI marked my first extended season away from home—learning to manage daily routines, academic rigor, and unfamiliar city streets on my own.',
+          ],
+          id: [
+            'Berangkat dari Pontianak menuju Bandung untuk menempuh studi D4 Logistik Bisnis di ULBI menjadi fase pertama hidup jauh dari keluarga—belajar mengatur rutinitas, tuntutan kuliah, dan ritme kota baru secara mandiri.',
+          ],
+        },
+      },
+      {
+        id: 'chapters-2',
+        heading: {
+          en: 'Chapter II: Tahun Pertama Hidup Mandiri & Penempatan Lapangan',
+          id: 'Babak II: Tahun Pertama Hidup Mandiri & Penempatan Lapangan',
+        },
+        dateOrMeta: { en: '2024–Present · Bandung · Kapuas Hulu · Sintang · Pontianak', id: '2024–Sekarang · Bandung · Kapuas Hulu · Sintang · Pontianak' },
+        paragraphs: {
+          en: [
+            'Stepping from university classrooms into dealership warehousing at Auto2000 Pasteur, border-region postal counters in Lanjak and Putussibau, and regional supervision in Sintang turned independence from an abstract idea into daily practice.',
+          ],
+          id: [
+            'Melangkah dari ruang kuliah menuju gudang suku cadang Auto2000 Pasteur, loket pos wilayah perbatasan di Lanjak dan Putussibau, hingga pengawasan wilayah di Sintang menjadikan kemandirian sebuah praktik nyata sehari-hari.',
+          ],
+        },
+      },
+    ],
+  },
+
+  'biography-influences': {
+    title: {
+      en: 'Influences: People, Craft, and Moments That Shaped My Perspective',
+      id: 'Pengaruh: Sosok, Karya, dan Momen yang Membentuk Cara Pandang',
+    },
+    lead: {
+      en: 'Mentors, quiet operational practitioners, and pivotal field moments that reshaped how I look at work and service.',
+      id: 'Sosok pembimbing, praktisi lapangan, dan satu momen penentu yang mengubah cara saya memandang ketelitian kerja dan pelayanan.',
+    },
+    metaLine: {
+      en: 'Biography · Influences · Perspective & Mentorship',
+      id: 'Biografi · Pengaruh · Cara Pandang & Pembelajaran',
+    },
+    sections: [
+      {
+        id: 'influences-1',
+        heading: {
+          en: 'Learning Discipline from Frontline Practitioners',
+          id: 'Belajar Ketelitian dari Praktisi Garis Depan',
+        },
+        dateOrMeta: { en: 'Field Mentorship · 2024–2025', id: 'Pembelajaran Lapangan · 2024–2025' },
+        paragraphs: {
+          en: [
+            'Working alongside senior parts technicians and branch managers showed me that reliability is never loud. One afternoon reconciling physical spare-part bins and daily cash backsheets to the exact rupiah taught me that patience and accuracy are forms of respect for everyone down the line.',
+          ],
+          id: [
+            'Bekerja bersama Partman senior dan pimpinan cabang mengajarkan bahwa keandalan kerja tidak pernah berisik. Satu sore saat mencocokkan rak fisik suku cadang dan laporan backsheet kas hingga selisih nol rupiah menyadarkan saya bahwa kesabaran dan ketelitian adalah bentuk penghormatan bagi semua orang dalam sistem.',
+          ],
+        },
+      },
+    ],
+  },
+
+  'biography-milestones': {
+    title: {
+      en: 'Milestones: Key Turning Points Along the Timeline',
+      id: 'Tonggak: Peristiwa Penting dalam Linimasa Hidup',
+    },
+    lead: {
+      en: 'Each entry marks a year, a turning point, and what shifted afterward.',
+      id: 'Keputusan dan peristiwa penting dalam linimasa—memuat tahun, kejadian, serta apa yang berubah setelahnya.',
+    },
+    metaLine: {
+      en: 'Biography · Milestones · 2022–2026',
+      id: 'Biografi · Tonggak · 2022–2026',
+    },
+    sections: [
+      {
+        id: 'milestones-2022',
+        heading: {
+          en: '2022 — Beginning D4 Business Logistics at ULBI Bandung',
+          id: '2022 — Memulai Studi D4 Logistik Bisnis di ULBI Bandung',
+        },
+        dateOrMeta: { en: '2022/2023 Odd Intake · Bandung', id: 'Angkatan 2022/2023 Ganjil · Bandung' },
+        paragraphs: {
+          en: [
+            'Left Pontianak to pursue applied logistics in Bandung. Shifted my daily horizon from familiar home routines to supply chain analysis, operations research, and independent student life.',
+          ],
+          id: [
+            'Merantau ke Bandung untuk mendalami logistik terapan di ULBI. Mengubah cara pandang dari keseharian di daerah asal menuju pemetaan rantai pasok, riset operasional, dan kemandirian penuh.',
+          ],
+        },
+      },
+      {
+        id: 'milestones-2024',
+        heading: {
+          en: '2024–2025 — Industry Placements at Auto2000 & PT Pos Indonesia',
+          id: '2024–2025 — Praktik Lapangan di Auto2000 & PT Pos Indonesia',
+        },
+        dateOrMeta: { en: 'Oct 2024 – Jun 2025 · Bandung & West Kalimantan', id: 'Okt 2024 – Jun 2025 · Bandung & Kalimantan Barat' },
+        paragraphs: {
+          en: [
+            'Completed consecutive operational internships in automotive WMS warehousing and state postal counter/field supervision—transforming classroom theory into verified frontline execution.',
+          ],
+          id: [
+            'Menuntaskan magang beruntun di gudang suku cadang berbasis WMS dan operasional loket serta pengawasan pos—mengubah teori kuliah menjadi eksekusi lapangan yang teruji.',
+          ],
+        },
+      },
+      {
+        id: 'milestones-2025',
+        heading: {
+          en: '2025 — Graduating S.Tr.Log. & First Contract Role in Putussibau',
+          id: '2025 — Lulus S.Tr.Log. & Penugasan Kontrak di Putussibau',
+        },
+        dateOrMeta: { en: 'August 29, 2025 · GPA 3.26 / 149 Credits', id: '29 Agustus 2025 · IPK 3,26 / 149 SKS' },
+        paragraphs: {
+          en: [
+            'Completed 54 courses and ServQual–IPA–CSI thesis research with predicate Sangat Memuaskan, then stepped directly into lending operations at KopnusPos KCP Putussibau.',
+          ],
+          id: [
+            'Menyelesaikan 54 mata kuliah (149 SKS) dan skripsi ServQual–IPA–CSI dengan predikat Sangat Memuaskan, lalu langsung terjun ke peran kontrak Account Officer Lending di KopnusPos KCP Putussibau.',
+          ],
+        },
+      },
+    ],
+  },
+
+  'biography-places': {
+    title: {
+      en: 'Places: Rooms, Campuses, and Streets That Stay With Me',
+      id: 'Tempat: Ruang, Kampus, dan Kota yang Punya Arti',
+    },
+    lead: {
+      en: 'Specific corners of cities, campuses, and workplaces tied to distinct chapters of my life.',
+      id: 'Sudut sekolah, kampus, tempat tinggal, dan kota penugasan yang lekat dengan fase-fase tertentu dalam perjalanan hidup.',
+    },
+    metaLine: {
+      en: 'Biography · Places · Pontianak · Bandung · Kapuas Hulu',
+      id: 'Biografi · Tempat · Pontianak · Bandung · Kapuas Hulu',
+    },
+    sections: [
+      {
+        id: 'places-1',
+        heading: {
+          en: 'Selasar Kampus ULBI, Sarijadi — Bandung',
+          id: 'Selasar Kampus ULBI, Sarijadi — Bandung',
+        },
+        dateOrMeta: { en: '2022–2025 · Academic Home', id: '2022–2025 · Ruang Akademik' },
+        paragraphs: {
+          en: [
+            'The open third-floor courtyard and orange-white corridors of ULBI remain the backdrop to late-afternoon thesis revisions, group logistics simulations, and long conversations with classmates.',
+          ],
+          id: [
+            'Selasar lantai tiga serta koridor oranye-putih kampus ULBI menjadi latar bagi revisi skripsi sore hari, simulasi rantai pasok, dan diskusi panjang bersama rekan seangkatan.',
+          ],
+        },
+      },
+      {
+        id: 'places-2',
+        heading: {
+          en: 'Auto2000 Pasteur & Border Service Counters in West Kalimantan',
+          id: 'Bengkel Suku Cadang Pasteur & Loket Pos Pedalaman Kalbar',
+        },
+        dateOrMeta: { en: '2024–2025 · Field Workplaces', id: '2024–2025 · Ruang Kerja Lapangan' },
+        paragraphs: {
+          en: [
+            'From neat coded spare-part racks on Jalan Djunjunan to quiet morning preparations at KCP Lanjak and Putussibau, each workspace left a distinct sense of purpose.',
+          ],
+          id: [
+            'Dari deretan rak suku cadang berkode rapi di Jalan Djunjunan hingga persiapan pagi di KCP Lanjak dan Putussibau, setiap tempat kerja menyisakan makna dan ritme tersendiri.',
+          ],
+        },
+      },
+    ],
+  },
+
+  'biography-firsts': {
+    title: {
+      en: 'Firsts: Memorable Beginnings on My Own Terms',
+      id: 'Permulaan: Pengalaman Pertama yang Berkesan',
+    },
+    lead: {
+      en: 'First time moving away from home, first real operational shift, and first commitments chosen independently.',
+      id: 'Pengalaman pertama kali merantau, bekerja di lapangan, maupun memulai sesuatu atas keputusan sendiri.',
+    },
+    metaLine: {
+      en: 'Biography · Firsts · Stepping Out',
+      id: 'Biografi · Permulaan · Langkah Pertama',
+    },
+    sections: [
+      {
+        id: 'firsts-1',
+        heading: {
+          en: 'First Solo Flight Across Islands, First Warehouse Shift',
+          id: 'Merantau Lintas Pulau Pertama & Shift Gudang Pertama',
+        },
+        dateOrMeta: { en: '2022 & 2024 · Bandung', id: '2022 & 2024 · Bandung' },
+        paragraphs: {
+          en: [
+            'Packing a single suitcase from Pontianak to Bandung in 2022 was my first lesson in building a life from scratch. Two years later, stepping onto the Auto2000 Pasteur parts floor for my first real shift turned years of reading into tangible responsibility.',
+          ],
+          id: [
+            'Mengemas koper dari Pontianak menuju Bandung pada 2022 menjadi pelajaran pertama membangun keseharian dari nol. Dua tahun berselang, memasuki lantai gudang Auto2000 Pasteur untuk shift pertama mengubah catatan kuliah menjadi tanggung jawab nyata.',
+          ],
+        },
+      },
+    ],
+  },
+
+  'biography-decisions': {
+    title: {
+      en: 'Decisions: Choices That Redirected My Path',
+      id: 'Keputusan: Pilihan yang Mengubah Arah Hidup',
+    },
+    lead: {
+      en: 'Moments where weighing options carefully reshaped my direction—including how I think about future second-degree study.',
+      id: 'Pilihan-pilihan penting yang mengubah arah perjalanan—termasuk pertimbangan apabila kelak menempuh S1 kedua.',
+    },
+    metaLine: {
+      en: 'Biography · Decisions · Deliberate Crossroads',
+      id: 'Biografi · Keputusan · Persimpangan Terukur',
+    },
+    sections: [
+      {
+        id: 'decisions-1',
+        heading: {
+          en: 'Choosing Applied Logistics—and Leaving Room for a Second Degree',
+          id: 'Memilih Vokasi Logistik & Ruang untuk Studi Lanjut / S1 Kedua',
+        },
+        dateOrMeta: { en: '2022–Present · Academic & Career Crossroads', id: '2022–Sekarang · Pilihan Akademik & Karier' },
+        paragraphs: {
+          en: [
+            'Choosing a vocational D4 track over a purely theoretical path grounded my thinking in real operations. Looking ahead, if I ever pursue a second bachelor’s degree, this space holds the reasoning—what fields I weighed, what gaps experience revealed, and why returning to study makes sense.',
+          ],
+          id: [
+            'Memilih jalur sarjana terapan D4 dibanding jalur teoretis murni menambatkan cara berpikir saya pada praktik operasional nyata. Ke depan, apabila kelak memutuskan mengambil S1 kedua, bagian ini mencatat pertimbangan yang diambil—celah keilmuan yang ditemui di lapangan dan alasan kuat untuk kembali duduk di bangku kuliah.',
+          ],
+        },
+      },
+    ],
+  },
+
+  'biography-memories': {
+    title: {
+      en: 'Memories: Small Moments That Outlast Timelines',
+      id: 'Kenangan: Momen Kecil yang Masih Terjaga Jelas',
+    },
+    lead: {
+      en: 'Quiet conversations, family habits, and small everyday scenes that reveal parts of life no resume timeline can hold.',
+      id: 'Satu percakapan, kebiasaan keluarga, atau kejadian sederhana yang memperlihatkan sisi diri di luar linimasa formal.',
+    },
+    metaLine: {
+      en: 'Biography · Memories · Quiet Details',
+      id: 'Biografi · Kenangan · Detail Keseharian',
+    },
+    sections: [
+      {
+        id: 'memories-1',
+        heading: {
+          en: 'Morning Tea, Rain on Tin Roofs, and Late-Night Notebooks',
+          id: 'Obrolan Pagi, Hujan Sore, dan Catatan Tengah Malam',
+        },
+        dateOrMeta: { en: 'Everyday Recollections', id: 'Ingatan Keseharian' },
+        paragraphs: {
+          en: [
+            'Between formal dates and job titles live smaller scenes: unhurried family mornings in Pontianak, rain drumming across Bandung rooftops while reviewing survey tables, and brief conversations with customers who remembered a name.',
+            'Those quiet fragments explain far more about how I work and care than any single line on a transcript.',
+          ],
+          id: [
+            'Di sela tanggal resmi dan jabatan kerja tersimpan potongan yang lebih sunyi: pagi santai bersama keluarga di Pontianak, derai hujan di atap Bandung saat menelaah tabel kuesioner, hingga obrolan singkat di loket bersama warga yang mengingat nama kita.',
+            'Potongan-potongan sederhana itulah yang kerap bercerita lebih jujur tentang siapa saya dibanding sebaris angka di transkrip.',
+          ],
+        },
+      },
+    ],
+  },
+
   // Page 2 Verification: Works -> Film
 
   'career-internships': {

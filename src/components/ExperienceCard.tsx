@@ -21,8 +21,15 @@ function MultiLogoTile({
   const [failed, setFailed] = useState(false);
   const [darkFailed, setDarkFailed] = useState(false);
 
+  const sizeClass =
+    label === 'Aice'
+      ? 'w-[54px] h-[44px] sm:w-[68px] sm:h-[52px]'
+      : label === 'Halocoko'
+        ? 'w-[52px] h-[42px] sm:w-[64px] sm:h-[50px]'
+        : 'w-[58px] h-[46px] sm:w-[72px] sm:h-[56px]';
+
   return (
-    <div className="flex h-[56px] w-[70px] shrink-0 items-center justify-center sm:h-[70px] sm:w-[91px]">
+    <div className={`${sizeClass} shrink-0 flex items-center justify-center`}>
       {!failed ? (
         <img
           src={src}
@@ -76,7 +83,6 @@ export const ExperienceCard = memo(function ExperienceCard({
   location,
   period,
   periodEn,
-  description,
   tagColor = '#D32F2F',
   image,
   images,
@@ -99,16 +105,16 @@ export const ExperienceCard = memo(function ExperienceCard({
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-lg bg-[#F2F0EF] shadow-md transition-shadow hover:shadow-lg dark:bg-[#3D3D3D]">
       {/* Header with Logo and Company */}
-      <div className="flex items-center justify-between gap-4 px-6 py-2.5 transition-colors sm:py-3 dark:bg-[#3D3D3D]">
+      <div className="flex items-center justify-between gap-3 px-5 py-1.5 transition-colors sm:py-2 dark:bg-[#3D3D3D]">
         <div
           className={`flex min-w-0 items-center ${
             companyLogos && companyLogos.length > 0
-              ? 'gap-[calc(0.75rem+10pt)] sm:gap-[calc(1rem+10pt)]'
-              : 'gap-3 sm:gap-4'
+              ? 'gap-3 sm:gap-4'
+              : 'gap-3 sm:gap-3.5'
           }`}
         >
           {companyLogos && companyLogos.length > 0 ? (
-            <div className="flex shrink-0 items-center gap-[calc(0.625rem+10pt)] sm:gap-[calc(0.875rem+10pt)]">
+            <div className="flex shrink-0 items-center gap-2.5 sm:gap-3.5">
               {companyLogos.map((logo, idx) => (
                 <MultiLogoTile
                   key={`${logo}-${idx}`}
@@ -121,7 +127,7 @@ export const ExperienceCard = memo(function ExperienceCard({
               ))}
             </div>
           ) : companyLogo ? (
-            <div className="flex h-[72px] w-24 shrink-0 items-center justify-center sm:h-[90px] sm:w-[120px]">
+            <div className="flex h-[52px] w-20 shrink-0 items-center justify-center sm:h-[60px] sm:w-[92px]">
               {!lightLogoError ? (
                 <img
                   src={companyLogo}
@@ -136,7 +142,7 @@ export const ExperienceCard = memo(function ExperienceCard({
               ) : (
                 <div
                   style={{ borderColor: tagColor, color: tagColor }}
-                  className={`flex h-12 w-20 items-center justify-center rounded-md border border-dashed text-xs font-semibold tracking-wide dark:bg-[#2F3134] ${
+                  className={`flex h-10 w-16 items-center justify-center rounded-md border border-dashed text-xs font-semibold tracking-wide dark:bg-[#2F3134] ${
                     companyLogoDark ? 'dark:hidden' : ''
                   }`}
                 >
@@ -157,7 +163,7 @@ export const ExperienceCard = memo(function ExperienceCard({
                 ) : (
                   <div
                     style={{ borderColor: tagColor, color: tagColor }}
-                    className="hidden h-12 w-20 items-center justify-center rounded-md border border-dashed text-xs font-semibold tracking-wide dark:flex dark:bg-[#2F3134]"
+                    className="hidden h-10 w-16 items-center justify-center rounded-md border border-dashed text-xs font-semibold tracking-wide dark:flex dark:bg-[#2F3134]"
                   >
                     {monogram}
                   </div>
@@ -165,7 +171,7 @@ export const ExperienceCard = memo(function ExperienceCard({
             </div>
           ) : null}
           <div className="min-w-0">
-            <h3 className="whitespace-pre-line font-serif text-xl text-[#222222] dark:text-[#F2F0EF]">
+            <h3 className="whitespace-pre-line font-serif text-[17px] leading-[1.28] text-[#222222] sm:text-[18.5px] dark:text-[#F2F0EF]">
               {company}
             </h3>
           </div>
@@ -183,7 +189,7 @@ export const ExperienceCard = memo(function ExperienceCard({
             className="ml-auto flex shrink-0 items-center justify-center text-[#5B6572] transition-colors hover:text-[#222222] dark:text-[#F2F0EF]/70 dark:hover:text-[#F2F0EF]"
             onClick={(e) => e.stopPropagation()}
           >
-            <ExternalLinkIcon size={20} />
+            <ExternalLinkIcon size={18} />
           </a>
         )}
       </div>
@@ -197,28 +203,28 @@ export const ExperienceCard = memo(function ExperienceCard({
           accentColor={tagColor}
         />
 
-        <div className="px-6 py-6 pt-5 dark:bg-[#3D3D3D]">
+        <div className="px-5 pt-3.5 pb-4 dark:bg-[#3D3D3D]">
           <div className="flex flex-col pb-0">
-            <div className="relative pb-4 last:pb-0">
-              <div className="flex items-start gap-6">
+            <div className="relative pb-3 last:pb-0">
+              <div className="flex items-start gap-4">
                 {/* Timeline dot (single) */}
-                <div className="relative z-10 mt-1.5 h-4 w-4 shrink-0 rounded-full border-2 border-[#3D3D3D] bg-[#F2F0EF] dark:border-[#F2F0EF] dark:bg-[#3D3D3D]" />
+                <div className="relative z-10 mt-1 h-3.5 w-3.5 shrink-0 rounded-full border-2 border-[#3D3D3D] bg-[#F2F0EF] dark:border-[#F2F0EF] dark:bg-[#3D3D3D]" />
 
                 <div className="flex-1 overflow-hidden">
-                  <h4 className="mb-1 text-base font-semibold text-[#222222] dark:text-[#F2F0EF]">
+                  <h4 className="mb-0.5 text-[14.5px] leading-snug font-semibold text-[#222222] dark:text-[#F2F0EF]">
                     {title}
                   </h4>
 
-                  <div className="flex flex-col gap-1 text-sm text-[#5B6572] dark:text-[#F2F0EF]/80">
+                  <div className="flex flex-col gap-0.5 text-[12.5px] leading-snug text-[#5B6572] dark:text-[#F2F0EF]/80">
                     {location && (
-                      <div className="flex items-center gap-2">
-                        <MapPinIcon size={16} />
+                      <div className="flex items-center gap-1.5">
+                        <MapPinIcon size={14} />
                         <span>{location}</span>
                       </div>
                     )}
                     {period && (
-                      <div className="flex items-center gap-2">
-                        <CalendarIcon size={16} />
+                      <div className="flex items-center gap-1.5">
+                        <CalendarIcon size={14} />
                         <span>{lang === 'en' && periodEn ? periodEn : period}</span>
                       </div>
                     )}
@@ -228,25 +234,14 @@ export const ExperienceCard = memo(function ExperienceCard({
             </div>
           </div>
 
-          {description && (
-            <p className="mt-3 flex items-center gap-2 border-t border-black/10 pt-3 text-xs font-medium text-[#5B6572] dark:border-white/10 dark:text-[#F2F0EF]/75">
-              <span
-                style={{ backgroundColor: tagColor }}
-                className="inline-block h-2 w-2 shrink-0 rounded-full"
-                aria-hidden="true"
-              />
-              <span>{description.replace(/;\s*/g, ' · ')}</span>
-            </p>
-          )}
-
           {licenses && (
-            <div className="mt-4">
-              <p className="mb-1 text-sm font-semibold text-[#222222] dark:text-[#F2F0EF]">
+            <div className="mt-3">
+              <p className="mb-0.5 text-[13px] font-semibold text-[#222222] dark:text-[#F2F0EF]">
                 {lang === 'en'
                   ? 'Professional Licenses:'
                   : 'Sertifikasi & Lisensi Profesional:'}
               </p>
-              <p className="text-sm text-[#5B6572] dark:text-[#F2F0EF]/80">{licenses}</p>
+              <p className="text-[12.5px] leading-snug text-[#5B6572] dark:text-[#F2F0EF]/80">{licenses}</p>
             </div>
           )}
         </div>

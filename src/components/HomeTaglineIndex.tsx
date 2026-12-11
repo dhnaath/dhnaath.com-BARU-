@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AppLanguage, BinderPage, BinderTabId } from '../data/studioData';
 import {
@@ -23,6 +24,8 @@ interface HomeTaglineIndexProps {
 }
 
 const TRANSITION_EASE = [0.32, 0.72, 0, 1] as const;
+const HEADING_CHAR_MS = 26;
+const SUBTITLE_DELAY_MS = 50;
 
 const PAGE_SUBTITLES: Record<string, Record<AppLanguage, string>> = {
   'about-me': {
@@ -62,6 +65,10 @@ export function HomeTaglineIndex({
     typeof window !== 'undefined' &&
     window.matchMedia('(min-width: 768px)').matches;
 
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const isId = language === 'id';
 
   const pageIdentityTypo = getPageIdentityTypography(page.id);
@@ -83,17 +90,162 @@ export function HomeTaglineIndex({
       ? 'Pilih salah satu kategori untuk membuka catatan.'
       : 'Select a category to open its archive.');
 
-  const hintText = activeTabObj
-    ? isId
-      ? isDesktop
-        ? 'Klik kategori atau swipe ke atas untuk membuka.'
-        : 'Ketuk kategori atau klik tab aktif untuk membuka.'
-      : isDesktop
-        ? 'Click the category or swipe up to open.'
-        : 'Tap a card or click the active tab to open.'
-    : isId
-      ? 'Arahkan kursor atau pilih tab binder untuk melihat dan membuka kategori.'
-      : 'Hover or select a binder tab to preview and open a category.';
+  const headingText = activeTabObj ? activeTabObj.label : page.label;
+  const subtitleText = activeTabObj?.tagline || defaultSubtitle;
+  const headingColor = activeTabObj ? activeColor : pageIdentityColor;
+
+  const isCategoryActive = Boolean(activeTabObj);
+  const typingKey = activeTabObj
+    ? `${page.id}:${activeTabObj.id}:${language}`
+    : `${page.id}:page:${language}`;
+
+  const [typedProgress, setTypedProgress] = useState<{
+    key: string;
+    headingCount: number;
+    subtitleCount: number;
+  }>({
+    key: '',
+    headingCount: 0,
+    subtitleCount: 0,
+  });
+
+  useEffect(() => {
+    if (!isCategoryActive || prefersReducedMotion) {
+      return;
+    }
+
+    const headingLen = headingText.length;
+    const subtitleLen = subtitleText.length;
+    const headingDuration = headingLen * HEADING_CHAR_MS;
+    const subtitleDuration =
+      subtitleLen > 0 ? Math.min(460, Math.max(200, subtitleLen * 14)) : 0;
+
+    setTypedProgress({
+      key: typingKey,
+      headingCount: 0,
+      subtitleCount: 0,
+    });
+
+    let rafId = 0;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const nextHeadingCount = Math.min(
+        headingLen,
+        Math.floor(elapsed / HEADING_CHAR_MS)
+      );
+      const subElapsed = elapsed - headingDuration - SUBTITLE_DELAY_MS;
+      const nextSubtitleCount =
+        subElapsed <= 0 || subtitleDuration === 0
+          ? 0
+          : Math.min(
+              subtitleLen,
+              Math.floor((subElapsed / subtitleDuration) * subtitleLen)
+            );
+
+      setTypedProgress((prev) =>
+        prev.key === typingKey &&
+        prev.headingCount === nextHeadingCount &&
+        prev.subtitleCount === nextSubtitleCount
+          ? prev
+          : {
+              key: typingKey,
+              headingCount: nextHeadingCount,
+              subtitleCount: nextSubtitleCount,
+            }
+      );
+
+      if (nextHeadingCount < headingLen || nextSubtitleCount < subtitleLen) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [
+    isCategoryActive,
+    prefersReducedMotion,
+    typingKey,
+    headingText,
+    subtitleText,
+  ]);
+
+  const effectiveHeadingCount =
+    !isCategoryActive || prefersReducedMotion
+      ? headingText.length
+      : typedProgress.key === typingKey
+        ? typedProgress.headingCount
+        : 0;
+
+  const effectiveSubtitleCount =
+    !isCategoryActive || prefersReducedMotion
+      ? subtitleText.length
+      : typedProgress.key === typingKey
+        ? typedProgress.subtitleCount
+        : 0;
+
+  const displayedHeading = headingText.slice(0, effectiveHeadingCount);
+  const displayedSubtitle = subtitleText.slice(0, effectiveSubtitleCount);
+  const showHeadingCaret =
+    isCategoryActive &&
+    !prefersReducedMotion &&
+    effectiveHeadingCount < headingText.length;
+  const showSubtitleCaret =
+    isCategoryActive &&
+    !prefersReducedMotion &&
+    effectiveHeadingCount >= headingText.length &&
+    effectiveSubtitleCount < subtitleText.length;
+
+  const headerContent = (
+    <motion.div
+      key={activeTabObj ? 'category-stage' : `page-${page.id}`}
+      initial={activeTabObj ? false : { opacity: 0.35, y: 3 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.16, ease: TRANSITION_EASE }}
+    >
+      <h1
+        aria-label={headingText}
+        style={{
+          fontFamily: pageIdentityTypo.fontStack,
+          fontWeight: pageIdentityTypo.headingWeight,
+          color: headingColor,
+          fontSize: 'clamp(1.3125rem, 2.8vw + 0.65rem, 3.375rem)',
+          lineHeight: 1.14,
+        }}
+        className="min-h-[1.14em] max-w-[20ch] tracking-[-0.02em] text-balance transition-colors duration-200"
+      >
+        {displayedHeading}
+        {showHeadingCaret && (
+          <span
+            aria-hidden="true"
+            style={{ backgroundColor: headingColor }}
+            className="ml-[2px] inline-block h-[0.82em] w-[2px] align-[-0.06em] opacity-85"
+          />
+        )}
+      </h1>
+
+      <p
+        aria-label={subtitleText}
+        style={{
+          fontFamily: GLOBAL_BODY_TYPOGRAPHY.fontStack,
+          fontSize: 'clamp(0.9375rem, 0.22vw + 0.84rem, 1.125rem)',
+          lineHeight: 1.55,
+        }}
+        className="mt-3.5 min-h-[1.55em] font-normal text-zinc-700 lg:whitespace-nowrap dark:text-zinc-300"
+      >
+        {displayedSubtitle || (!showSubtitleCaret ? '\u00A0' : '')}
+        {showSubtitleCaret && (
+          <span
+            aria-hidden="true"
+            className="ml-[2px] inline-block h-[0.95em] w-[1.5px] bg-zinc-500 align-[-0.12em] opacity-80 dark:bg-zinc-400"
+          />
+        )}
+      </p>
+    </motion.div>
+  );
 
   return (
     <div
@@ -123,87 +275,28 @@ export function HomeTaglineIndex({
             style={{ fontFamily: GLOBAL_BODY_TYPOGRAPHY.fontStack }}
             className="flex h-full w-full flex-col overflow-y-auto overscroll-contain pt-12 pr-11 pb-12 pl-[54px] md:px-14 md:pt-12 md:pb-20 lg:px-20"
           >
-            <div className="mx-auto w-full max-w-[1040px] py-2 md:my-auto">
-              <div className="flex items-start justify-between gap-2.5 sm:gap-8">
-                {/* Left Column: Page Identity Heading, Subtitle, Active Category & Guide */}
+            <div className="mx-auto my-auto w-full max-w-[1040px] py-2">
+              <div className="flex items-center justify-between gap-2.5 sm:gap-8">
+                {/* Left Column: Page Identity Heading & Subtitle, replaced in-place by active/hovered Category */}
                 <div className="min-w-0 flex-1">
-                  <header className="mb-5 md:mb-7">
-                    {/* Group Main Heading: always uses the active Page Identity Font & Color */}
-                    <h1
-                      style={{
-                        fontFamily: pageIdentityTypo.fontStack,
-                        fontWeight: pageIdentityTypo.headingWeight,
-                        color: pageIdentityColor,
-                        fontSize: 'clamp(1.3125rem, 2.8vw + 0.65rem, 3.375rem)',
-                        lineHeight: 1.14,
-                      }}
-                      className="max-w-[20ch] tracking-[-0.02em] text-balance transition-colors duration-200"
-                    >
-                      {page.label}
-                    </h1>
-
-                    <p
-                      style={{
-                        fontFamily: GLOBAL_BODY_TYPOGRAPHY.fontStack,
-                        fontSize: 'clamp(0.9375rem, 0.22vw + 0.84rem, 1.125rem)',
-                        lineHeight: 1.55,
-                      }}
-                      className="mt-3.5 font-normal text-zinc-700 lg:whitespace-nowrap dark:text-zinc-300"
-                    >
-                      {defaultSubtitle}
-                    </p>
-                  </header>
-
-                  {/* Unboxed Active Category Label + Tagline: only shown when a binder tab is selected/active */}
-                  <AnimatePresence mode="wait" initial={false}>
-                    {activeTabObj && (
-                      <motion.div
-                        key={activeTabObj.id}
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 4 }}
-                        transition={{ duration: 0.18, ease: TRANSITION_EASE }}
-                        className="max-w-[560px]"
+                  <header>
+                    {activeTabObj ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpenTab?.(activeTabObj.id)}
+                        aria-label={`${headingText}. ${subtitleText}`}
+                        className="block w-full cursor-pointer bg-transparent p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-white"
                       >
-                        <button
-                          type="button"
-                          onClick={() => onOpenTab?.(activeTabObj.id)}
-                          className="cursor-pointer bg-transparent p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 dark:focus-visible:ring-white"
-                        >
-                          <h2
-                            style={{
-                              fontFamily: GLOBAL_BODY_TYPOGRAPHY.fontStack,
-                              fontWeight: GLOBAL_BODY_TYPOGRAPHY.semiboldWeight,
-                              color: activeColor,
-                            }}
-                            className="text-[18px] leading-[1.25] md:text-[20px]"
-                          >
-                            {activeTabObj.label}
-                          </h2>
-                          {activeTabObj.tagline && (
-                            <p
-                              style={{
-                                fontFamily: GLOBAL_BODY_TYPOGRAPHY.fontStack,
-                                fontWeight: GLOBAL_BODY_TYPOGRAPHY.regularWeight,
-                              }}
-                              className="mt-1 text-[15px] leading-[1.5] text-zinc-700 md:text-[16.5px] dark:text-zinc-300"
-                            >
-                              {activeTabObj.tagline}
-                            </p>
-                          )}
-                        </button>
-                      </motion.div>
+                        {headerContent}
+                      </button>
+                    ) : (
+                      headerContent
                     )}
-                  </AnimatePresence>
-
-                  {/* Subtle Guide */}
-                  <p className="mt-6 text-[13.5px] leading-[1.45] font-normal text-zinc-500 md:text-[14px] dark:text-zinc-400">
-                    {hintText}
-                  </p>
+                  </header>
                 </div>
 
                 {/* Right Column: Two Vertically Stacked 5x Editorial Motifs near Language & Dark Mode controls */}
-                <div className="flex w-[clamp(144px,41vw,180px)] shrink-0 flex-col items-center md:w-[200px]">
+                <div className="flex min-h-[calc(2*clamp(144px,41vw,180px)+0.75rem)] w-[clamp(144px,41vw,180px)] shrink-0 flex-col items-center md:min-h-[420px] md:w-[200px]">
                   <AnimatePresence mode="wait" initial={false}>
                     {activeTabObj && (
                       <motion.div

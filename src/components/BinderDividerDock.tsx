@@ -306,7 +306,7 @@ export function BinderDividerDock({
                 onLeaveTabs?.();
               }
             }}
-            className={`relative flex flex-col items-start gap-[clamp(34px,calc((100dvh_-_420px)/6),46px)] md:w-fit md:flex-row md:items-end md:gap-[clamp(18px,calc((100vw_-_660px)/6),100px)] md:px-4 ${
+            className={`relative flex flex-col items-start gap-[clamp(34px,calc((100dvh_-_420px)/6),46px)] md:w-fit md:flex-row md:items-end md:gap-[clamp(14px,calc((100vw_-_740px)/max(6,var(--tab-count))),88px)] md:px-4 ${
               showBottomActive ? 'md:pointer-events-auto' : 'pointer-events-none'
             }`}
           >

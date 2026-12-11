@@ -25,7 +25,7 @@ function PhotoFrame({
   if (failed) {
     return (
       <div
-        className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[#E5E1D9] dark:bg-[#2F3134] ${className}`}
+        className={`absolute inset-0 flex h-full w-full items-center justify-center overflow-hidden bg-[#E5E1D9] dark:bg-[#2F3134] ${className}`}
       >
         <div
           style={{ borderColor: accentColor }}
@@ -46,7 +46,7 @@ function PhotoFrame({
       loading="eager"
       decoding="async"
       onError={() => setFailed(true)}
-      className={`h-full w-full object-cover pointer-events-none select-none ${className}`}
+      className={`absolute inset-0 h-full w-full object-cover pointer-events-none select-none ${className}`}
       onContextMenu={(e) => e.preventDefault()}
       draggable={false}
     />
@@ -60,12 +60,12 @@ export function ExperiencePhotoGrid({
   accentColor,
 }: ExperiencePhotoGridProps) {
   if (images.length === 0) {
-    return null;
+    return <div className="aspect-square sm:aspect-[4/3]" />;
   }
 
   if (images.length === 1) {
     return (
-      <div className="aspect-[4/3] sm:aspect-[16/9] overflow-hidden">
+      <div className="relative aspect-[4/3] sm:aspect-[16/9] overflow-hidden">
         <PhotoFrame src={images[0]} alt={alt} index={0} accentColor={accentColor} />
       </div>
     );
@@ -73,9 +73,9 @@ export function ExperiencePhotoGrid({
 
   if (images.length === 2) {
     return (
-      <div className="grid grid-cols-2 gap-1 aspect-[4/3] sm:aspect-[16/9]">
+      <div className="grid grid-cols-2 grid-rows-1 gap-1 aspect-[4/3] sm:aspect-[16/9]">
         {images.map((src, i) => (
-          <div key={`${src}-${i}`} className="overflow-hidden">
+          <div key={`${src}-${i}`} className="relative h-full min-h-0 overflow-hidden">
             <PhotoFrame src={src} alt={alt} index={i} accentColor={accentColor} />
           </div>
         ))}
@@ -86,16 +86,16 @@ export function ExperiencePhotoGrid({
   if (images.length === 3) {
     if (imageLayout === 'collage-right-tall') {
       return (
-        <div className="grid grid-cols-2 gap-1 aspect-square sm:aspect-[4/3]">
+        <div className="grid grid-cols-2 grid-rows-1 gap-1 aspect-square sm:aspect-[4/3]">
           <div className="grid grid-rows-2 gap-1 h-full min-h-0">
-            <div className="overflow-hidden h-full min-h-0">
+            <div className="relative overflow-hidden h-full min-h-0">
               <PhotoFrame src={images[0]} alt={alt} index={0} accentColor={accentColor} />
             </div>
-            <div className="overflow-hidden h-full min-h-0">
+            <div className="relative overflow-hidden h-full min-h-0">
               <PhotoFrame src={images[1]} alt={alt} index={1} accentColor={accentColor} />
             </div>
           </div>
-          <div className="overflow-hidden h-full min-h-0">
+          <div className="relative overflow-hidden h-full min-h-0">
             <PhotoFrame
               src={images[2]}
               alt={alt}
@@ -109,9 +109,9 @@ export function ExperiencePhotoGrid({
     }
 
     return (
-      <div className="grid grid-cols-3 gap-1 aspect-[4/3] sm:aspect-[16/9]">
+      <div className="grid grid-cols-3 grid-rows-1 gap-1 aspect-[4/3] sm:aspect-[16/9]">
         {images.map((src, i) => (
-          <div key={`${src}-${i}`} className="overflow-hidden">
+          <div key={`${src}-${i}`} className="relative h-full min-h-0 overflow-hidden">
             <PhotoFrame src={src} alt={alt} index={i} accentColor={accentColor} />
           </div>
         ))}
@@ -121,9 +121,9 @@ export function ExperiencePhotoGrid({
 
   if (images.length === 4) {
     return (
-      <div className="grid grid-cols-2 gap-1 aspect-square sm:aspect-[4/3]">
+      <div className="grid grid-cols-2 grid-rows-2 gap-1 aspect-square sm:aspect-[4/3]">
         {images.map((src, i) => (
-          <div key={`${src}-${i}`} className="overflow-hidden">
+          <div key={`${src}-${i}`} className="relative h-full min-h-0 overflow-hidden">
             <PhotoFrame src={src} alt={alt} index={i} accentColor={accentColor} />
           </div>
         ))}
@@ -132,14 +132,14 @@ export function ExperiencePhotoGrid({
   }
 
   return (
-    <div className="grid grid-cols-6 gap-1 aspect-square sm:aspect-[4/3]">
+    <div className="grid grid-cols-6 auto-rows-fr gap-1 aspect-square sm:aspect-[4/3]">
       {images.slice(0, 2).map((src, i) => (
-        <div key={`${src}-${i}`} className="col-span-3 overflow-hidden">
+        <div key={`${src}-${i}`} className="relative col-span-3 h-full min-h-0 overflow-hidden">
           <PhotoFrame src={src} alt={alt} index={i} accentColor={accentColor} />
         </div>
       ))}
-      {images.slice(2, 5).map((src, i) => (
-        <div key={`${src}-${i + 2}`} className="col-span-2 overflow-hidden">
+      {images.slice(2).map((src, i) => (
+        <div key={`${src}-${i + 2}`} className="relative col-span-2 h-full min-h-0 overflow-hidden">
           <PhotoFrame src={src} alt={alt} index={i + 2} accentColor={accentColor} />
         </div>
       ))}

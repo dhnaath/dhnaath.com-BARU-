@@ -17,9 +17,9 @@ export function LicensedExperiencesShowcase({
           ? 'Licensed Experience Card'
           : 'Pengalaman Berlisensi'
       }
-      className="flex w-full justify-center px-3 py-3 md:px-6"
+      className="flex w-full items-start justify-center px-3 py-3 md:px-6"
     >
-      <div className="w-full max-w-[550px]">
+      <div className="w-[138vw] md:w-[550px] experience-scale-mobile shrink-0">
         <ExperienceCard {...prudentialData} lang={lang} />
       </div>
     </section>

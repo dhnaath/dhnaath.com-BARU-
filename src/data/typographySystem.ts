@@ -40,6 +40,9 @@ export const CURATED_DARK_ACCENTS_BY_LIGHT: Record<string, string> = {
   '#526344': '#B5C7A3', // People
   '#456477': '#A8C6D7', // Works
   '#655185': '#C6B3E3', // Concepts
+  '#2A6F4E': '#95D6B5', // Affiliate
+  '#B0533C': '#EDA593', // Referral
+  '#2E4A6E': '#A4C3E8', // Social Media
   '#286B73': '#94CDD3', // Exchange
   '#505C8A': '#B2BDE6', // Research
   '#245E50': '#8DD0B8', // Projects / Collaboration
@@ -258,6 +261,47 @@ export const CATEGORY_TYPOGRAPHY: Record<string, TypographySpec> = {
       id: 'Istilah utama memakai IBM Plex Sans; definisi memakai Source Sans 3',
     },
   },
+  affiliate: {
+    id: 'affiliate',
+    family: 'Plus Jakarta Sans',
+    fontStack:
+      "'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    classification: 'sans',
+    headingWeight: 600,
+    accentColor: '#2A6F4E',
+    googleFontsFamily: 'Plus+Jakarta+Sans:wght@500;600;700',
+    specialNote: {
+      en: 'Curated partner tools & platforms presented in Plus Jakarta Sans Semibold',
+      id: 'Alat & platform mitra terkurasi menggunakan Plus Jakarta Sans Semibold',
+    },
+  },
+  referral: {
+    id: 'referral',
+    family: 'DM Sans',
+    fontStack: "'DM Sans', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    classification: 'sans',
+    headingWeight: 600,
+    accentColor: '#B0533C',
+    googleFontsFamily: 'DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600',
+    specialNote: {
+      en: 'Curated invite codes & member perks presented in DM Sans Semibold',
+      id: 'Kode undangan & keuntungan anggota menggunakan DM Sans Semibold',
+    },
+  },
+  'social-media': {
+    id: 'social-media',
+    family: 'Plus Jakarta Sans',
+    fontStack:
+      "'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    classification: 'sans',
+    headingWeight: 600,
+    accentColor: '#2E4A6E',
+    googleFontsFamily: 'Plus+Jakarta+Sans:wght@500;600;700',
+    specialNote: {
+      en: 'Social channels and dispatches presented in Plus Jakarta Sans Semibold',
+      id: 'Kanal dan unggahan media sosial menggunakan Plus Jakarta Sans Semibold',
+    },
+  },
 
   // Page 3 — Collaboration / Kerja Sama
   exchange: {
@@ -353,7 +397,16 @@ const PAGE_CATEGORY_IDS: Record<string, string[]> = {
     'career',
     'portfolio',
   ],
-  library: ['articles', 'quotes', 'people', 'works', 'concepts'],
+  library: [
+    'articles',
+    'quotes',
+    'people',
+    'works',
+    'concepts',
+    'affiliate',
+    'referral',
+    'social-media',
+  ],
   collaboration: [
     'exchange',
     'research',

@@ -69,6 +69,8 @@ const WIPE_DURATION_S = 0.88;
 const WIPE_EASE = [0.42, 0, 0.58, 1] as const;
 const RISE_DURATION_S = 0.86;
 const RISE_EASE_FN = cubicBezier(0.36, 0.06, 0.28, 1);
+const COLLAPSE_DROP_DURATION_S = RISE_DURATION_S;
+const COLLAPSE_DOCK_FLIP_DURATION_S = 0.58;
 
 function SyncedColorSheet({
   color,
@@ -194,6 +196,7 @@ export default function App() {
   const flightSlideMetaRef = useRef<{
     active: boolean;
     riseEnd: number;
+    dropStart?: number;
     isCollapse: boolean;
   }>({
     active: false,
@@ -205,12 +208,12 @@ export default function App() {
     if (!meta.active) return t;
     if (meta.isCollapse) {
       const elapsed = 1 - t;
-      const dropStart = Math.max(0, 1 - meta.riseEnd);
+      const dropStart = meta.dropStart ?? Math.max(0, 1 - meta.riseEnd);
       const u = Math.max(
         0,
         Math.min(1, (elapsed - dropStart) / Math.max(0.001, meta.riseEnd))
       );
-      return 1 - RISE_EASE_FN(u);
+      return RISE_EASE_FN(1 - u);
     }
     const u = Math.max(0, Math.min(1, t / Math.max(0.001, meta.riseEnd)));
     return RISE_EASE_FN(u);
@@ -344,7 +347,7 @@ export default function App() {
   const bottomTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const topSlotRefs = useRef<Array<HTMLElement | null>>([]);
   const mobileRightSlotRefs = useRef<Array<HTMLElement | null>>([]);
-  const layerSeqRef = useRef(2);
+  const layerSeqRef = useRef(3);
   const activeAnimatedKeyRef = useRef(2);
 
   const measureGeometry = useCallback(
@@ -781,7 +784,8 @@ export default function App() {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const shouldSlideCollapse = wasLevel2Open && perchedIdx !== idx;
+    const shouldSlideCollapse =
+      wasLevel2Open && (perchedIdx !== idx || activeSubTab !== undefined);
     const cornerGeometry = shouldSlideCollapse
       ? measureGeometry(currentId)
       : measureGeometry(currentId, perchedIdx);
@@ -789,12 +793,14 @@ export default function App() {
       ? measureGeometry(currentId, perchedIdx)
       : null;
 
-    activeLevel2IdRef.current = null;
     isLevel2OpenRef.current = false;
-    setActiveLevel2Id(null);
+    activeLevel2IdRef.current = null;
     setIsLevel2Open(false);
+    setActiveLevel2Id(null);
 
     if (prefersReduced) {
+      activeLevel2IdRef.current = null;
+      setActiveLevel2Id(null);
       progress.set(0);
       setFlight(null);
       setIsAnimating(false);
@@ -813,6 +819,8 @@ export default function App() {
     }
 
     if (!cornerGeometry) {
+      activeLevel2IdRef.current = null;
+      setActiveLevel2Id(null);
       progress.set(0);
       setIsAnimating(false);
       isAnimatingRef.current = false;
@@ -831,22 +839,27 @@ export default function App() {
 
     const slotDistance = Math.abs(idx - perchedIdx);
     const useUnifiedCollapse = Boolean(shouldSlideCollapse && perchedSlotGeometry);
-    const slideOverlapStartS = RISE_DURATION_S * 0.82;
-    const totalDuration = useUnifiedCollapse
-      ? slideOverlapStartS + 0.38 + slotDistance * 0.045
-      : WIPE_DURATION_S;
-    const riseEndFraction = useUnifiedCollapse
-      ? RISE_DURATION_S / totalDuration
-      : 1;
+    const slideDur = useUnifiedCollapse
+      ? Math.min(0.48, 0.36 + slotDistance * 0.04)
+      : 0;
+    const dropDelayS = useUnifiedCollapse ? slideDur * 0.75 : 0;
+    const dropTotalS = dropDelayS + COLLAPSE_DROP_DURATION_S;
+    const totalDuration = dropTotalS + COLLAPSE_DOCK_FLIP_DURATION_S;
+    const riseEndFraction = COLLAPSE_DROP_DURATION_S / totalDuration;
+    const dropStartFraction = dropDelayS / totalDuration;
+    const dockFlipFraction = COLLAPSE_DOCK_FLIP_DURATION_S / totalDuration;
     const slideStartFraction = useUnifiedCollapse
-      ? slideOverlapStartS / totalDuration
+      ? 1 - slideDur / totalDuration
       : undefined;
 
     flightSlideMetaRef.current = {
-      active: useUnifiedCollapse,
+      active: true,
       riseEnd: riseEndFraction,
+      dropStart: dropStartFraction,
       isCollapse: true,
     };
+
+    const activeCollapseColor = activeSubTab?.color ?? currentTab.color;
 
     setSheetAxis(cornerGeometry.axis);
     setStageSize(cornerGeometry.stageSize);
@@ -859,7 +872,7 @@ export default function App() {
       },
       {
         instanceKey: activeAnimatedKeyRef.current,
-        color: currentTab.color,
+        color: activeCollapseColor,
         isAnimated: true,
       },
     ]);
@@ -884,13 +897,14 @@ export default function App() {
       tabSize: cornerGeometry.tabSize,
       slideTo: useUnifiedCollapse ? perchedSlotGeometry?.to : undefined,
       slideStartFraction,
+      dockFlipFraction,
     });
 
-    progress.set(1);
     animControlsRef.current?.stop();
+    progress.set(1);
     animControlsRef.current = animate(progress, 0, {
       duration: totalDuration,
-      ease: useUnifiedCollapse ? 'linear' : WIPE_EASE,
+      ease: 'linear',
       onComplete: () => {
         flightSlideMetaRef.current = {
           active: false,
@@ -904,6 +918,8 @@ export default function App() {
         isPerchedTopRef.current = false;
         activeSlotRef.current = null;
         activeTabRef.current = null;
+        activeLevel2IdRef.current = null;
+        setActiveLevel2Id(null);
         setActiveSlotIndex(null);
         setIsPerchedTop(false);
         setLayers([
@@ -1164,12 +1180,28 @@ export default function App() {
     setActiveLevel2Id(subId);
   };
 
+  const isEducationStlActive =
+    isPerchedTop &&
+    activeTab === 'education' &&
+    Boolean(
+      activeLevel2Id &&
+        [
+          'education-university',
+          'education-major',
+          'education-courses',
+          'education-thesis',
+          'education-campus',
+        ].includes(activeLevel2Id)
+    );
+
   const isLightPage =
     !isPerchedTop || !activeTabObj
       ? !isDark
-      : activeSubTabObj
-        ? Boolean(activeSubTabObj.isLight)
-        : Boolean(activeTabObj.isLight);
+      : isEducationStlActive
+        ? true
+        : activeSubTabObj
+          ? Boolean(activeSubTabObj.isLight)
+          : Boolean(activeTabObj.isLight);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -1201,6 +1233,7 @@ export default function App() {
           showPerched={isPerchedTop && !isAnimating}
           showLevel2Slots={isPerchedTop && (!isAnimating || revealSlotsDuringFlight)}
           isLightPage={isLightPage}
+          isPhotoBackdrop={isEducationStlActive}
           language={language}
           topSlotRefs={topSlotRefs}
           mobileRightSlotRefs={mobileRightSlotRefs}
@@ -1229,8 +1262,10 @@ export default function App() {
             <SyncedColorSheet
               key={layer.instanceKey}
               color={
-                layer.isAnimated && activeSubTabObj
-                  ? activeSubTabObj.color
+                layer.isAnimated
+                  ? isEducationStlActive
+                    ? '#EADBC8'
+                    : activeSubTabObj?.color ?? layer.color
                   : layer.color
               }
               zIndex={idx === 0 ? 1 : 10 + idx}

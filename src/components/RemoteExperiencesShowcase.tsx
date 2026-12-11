@@ -23,41 +23,28 @@ export function RemoteExperiencesShowcase({
       }
       className="w-full"
     >
-      <div className="marquee-paused relative w-full overflow-hidden py-3">
-        <div className="flex w-max items-stretch animate-marquee">
-          {/* Group 1 */}
-          <div className="flex shrink-0 items-stretch gap-5 pr-5">
-            {/* TISCE */}
-            <div className="experience-scale-mobile w-[138vw] shrink-0 md:w-[550px]">
-              <ExperienceCard {...tisceData} lang={lang} />
-            </div>
-            {/* GOVOKASi */}
-            <div className="experience-scale-mobile w-[138vw] shrink-0 md:w-[550px]">
-              <ExperienceCard {...govokasiData} lang={lang} />
-            </div>
-            {/* GAO Tek */}
-            <div className="experience-scale-mobile w-[138vw] shrink-0 md:w-[550px]">
-              <ExperienceCard {...gaoTekData} lang={lang} />
-            </div>
+      <div className="relative h-[calc((100dvh-64px)/0.7905)] w-full overflow-hidden px-3 py-3 md:h-auto md:px-0">
+        <div className="animate-marquee flex flex-col items-center gap-[10pt] pb-[10pt] md:min-w-max md:flex-row md:items-start md:pr-[10pt] md:pb-0">
+          {/* Copy 1 */}
+          <div className="w-[138vw] md:w-[550px] experience-scale-mobile shrink-0">
+            <ExperienceCard {...tisceData} lang={lang} />
+          </div>
+          <div className="w-[138vw] md:w-[550px] experience-scale-mobile shrink-0">
+            <ExperienceCard {...govokasiData} lang={lang} />
+          </div>
+          <div className="w-[138vw] md:w-[550px] experience-scale-mobile shrink-0">
+            <ExperienceCard {...gaoTekData} lang={lang} />
           </div>
 
-          {/* Group 2 (duplicate for seamless -50% marquee) */}
-          <div
-            aria-hidden="true"
-            className="flex shrink-0 items-stretch gap-5 pr-5"
-          >
-            {/* TISCE */}
-            <div className="experience-scale-mobile w-[138vw] shrink-0 md:w-[550px]">
-              <ExperienceCard {...tisceData} lang={lang} />
-            </div>
-            {/* GOVOKASi */}
-            <div className="experience-scale-mobile w-[138vw] shrink-0 md:w-[550px]">
-              <ExperienceCard {...govokasiData} lang={lang} />
-            </div>
-            {/* GAO Tek */}
-            <div className="experience-scale-mobile w-[138vw] shrink-0 md:w-[550px]">
-              <ExperienceCard {...gaoTekData} lang={lang} />
-            </div>
+          {/* Copy 2 (duplicate for seamless -50% marquee) */}
+          <div aria-hidden="true" className="w-[138vw] md:w-[550px] experience-scale-mobile shrink-0">
+            <ExperienceCard {...tisceData} lang={lang} />
+          </div>
+          <div aria-hidden="true" className="w-[138vw] md:w-[550px] experience-scale-mobile shrink-0">
+            <ExperienceCard {...govokasiData} lang={lang} />
+          </div>
+          <div aria-hidden="true" className="w-[138vw] md:w-[550px] experience-scale-mobile shrink-0">
+            <ExperienceCard {...gaoTekData} lang={lang} />
           </div>
         </div>
       </div>
